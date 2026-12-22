@@ -1,10 +1,12 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F6F8F5">
-<meta name="description" content="AgriScan AI — a thoughtful plant-health screening workspace with visual model outputs, photo diagnostics and field records.">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#F6F8F5" name="theme-color"/>
+<meta content="garden-studio-2026-12" name="agriscan-ui-release"/>
+<meta content="AgriScan AI — a thoughtful plant-health screening workspace with visual model outputs, photo diagnostics and field records." name="description"/>
 <title>AgriScan AI — Field Intelligence</title>
 <style>
 :root{color-scheme:light;--bg:#f5f7f4;--paper:#fff;--paper-soft:#f9fbf8;--ink:#17251d;--ink-2:#33463a;--muted:#718076;--line:#e1e9e1;--line-2:#d2dfd3;--green:#1e714b;--green-2:#2e8a5d;--green-dark:#174f37;--mint:#e8f4eb;--mint-2:#f1f8f2;--gold:#c18a32;--gold-bg:#fff7e9;--red:#b64c4c;--red-bg:#fff0ef;--blue:#557b99;--shadow:0 2px 8px rgba(22,53,35,.035),0 18px 42px rgba(22,53,35,.045);--r:18px;--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -361,135 +363,211 @@ body{background:radial-gradient(ellipse at 85% 3%,rgba(237,244,222,.52),transpar
 @media(max-width:640px){.content{padding:14px 12px 32px}.joyful-hero{padding:21px 18px 13px;border-radius:21px;gap:0}.hero-welcome{font-size:8px;letter-spacing:.85px;padding:6px 9px}.joyful-hero h1{font-size:34px;letter-spacing:-1.5px;margin:13px 0 10px}.joyful-hero .hero-copy>p{font-size:11px;line-height:1.65}.hero-actions{margin-top:16px}.hero-primary,.hero-secondary{min-height:40px}.hero-art{min-height:190px;margin-top:5px}.botanical-art{height:205px}.art-sun{width:170px;height:170px;right:22%;top:12px}.art-orbit-one{width:265px;height:160px;right:4%;top:30px}.art-orbit-two{width:235px;height:140px;right:12%;top:42px}.art-float-top{right:0;top:3px;transform:scale(.88);transform-origin:top right}.art-float-bottom{left:0;bottom:0;transform:scale(.88);transform-origin:bottom left}.hero-bottom{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:11px}.hero-step{gap:6px}.hero-step b{font-size:8px}.hero-step small{font-size:7px}.step-icon{width:24px;height:24px}.section-head{align-items:flex-start;flex-direction:column;gap:8px}.joyful-empty{min-height:315px!important;padding:20px!important}.empty-art{transform:scale(.9);margin-top:-5px;margin-bottom:0}}
 @media(prefers-reduced-motion:reduce){.botanical-art{animation:none!important}.card{transition:none!important}}
 
+
+
+/* ─────────────────────────────────────────────────────────────
+   AGRISCAN AI · GARDEN STUDIO VISUAL RELEASE
+   Warm daylight canvas, deep botanical navigation, editorial hero.
+   ───────────────────────────────────────────────────────────── */
+:root{
+ --bg:#f5f8f2;--paper:#fff;--paper-soft:#fbfdf9;--ink:#17291e;--ink-2:#405548;
+ --muted:#697e70;--line:#dfe9df;--line-2:#cdddcf;--green:#24764b;--green-2:#38935d;
+ --green-dark:#16452f;--mint:#e8f3e7;--mint-2:#f2f8ef;--gold:#b98539;--gold-bg:#fff5df;
+ --red:#a94439;--red-bg:#fff0ed;--shadow:0 4px 16px rgba(23,65,39,.045),0 22px 54px rgba(23,65,39,.055);
+ --r:20px
+}
+html{scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 78% 0%,rgba(219,236,213,.48),transparent 32%),var(--bg);color:var(--ink)}
+.sidebar{width:258px;padding:25px 17px 19px;background:linear-gradient(180deg,#143f2c 0%,#103724 62%,#0d3021 100%);border-right:0;color:#edf7ef;box-shadow:10px 0 36px rgba(16,55,36,.08)}
+.brand{padding:2px 9px 34px;gap:13px}.brand-mark{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#64b982,#248153);box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.brand-name{color:#f5fbf5;font-size:18px;letter-spacing:-.7px}.brand-sub{color:#a5c7ae;letter-spacing:1.45px;font-size:9px}
+.nav-caption{color:#85aa91;padding:10px 13px 8px;font-size:9px;letter-spacing:1.55px}
+.nav{gap:6px}.nav button{color:#c5d9ca;border-radius:12px;padding:12px 13px;font-size:12px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.nav button svg{opacity:.9}.nav button:hover{background:rgba(177,225,187,.13);color:#fff;transform:translateX(2px)}
+.nav button.active{background:linear-gradient(105deg,rgba(116,197,139,.24),rgba(116,197,139,.09));color:#fff;box-shadow:inset 3px 0 #7bd197,inset 0 0 0 1px rgba(172,225,181,.12)}
+.sidebar-bottom{margin-top:auto}.side-note{background:rgba(255,255,255,.075);border:1px solid rgba(208,235,212,.15);border-radius:16px;padding:15px}.side-note strong{color:#eff9f0;font-size:11px}.side-note p{color:#abc7b0;font-size:10px;line-height:1.65}.side-foot{color:#83a88d}
+.main{margin-left:258px}.topbar{height:68px;padding:0 clamp(20px,3.1vw,48px);background:rgba(255,255,255,.83);border-bottom:1px solid #e2ebe1;box-shadow:0 4px 16px rgba(29,65,40,.025)}
+.crumb{color:#829087;font-size:11px}.crumb strong{color:#284b35}.top-right{gap:10px}.edition-pill{display:inline-flex;align-items:center;border:1px solid #dceade;background:#f1f7ef;color:#477453;border-radius:30px;padding:7px 10px;font-size:8px;letter-spacing:1.15px;font-weight:850}
+.service-pill{border-color:#deeadf;color:#597565;background:#fff;font-size:10px;padding:8px 11px}.service-dot{background:#45a66b;box-shadow:0 0 0 3px #e7f4e8}
+.content{max-width:1580px;padding:26px clamp(18px,3.1vw,48px) 64px}
+.joyful-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr);grid-template-rows:1fr auto;gap:10px 18px;min-height:306px;padding:28px 34px 16px;border:1px solid #d8e8d7;border-radius:25px;margin-bottom:24px;background:linear-gradient(112deg,#eef7e9 0%,#f8f8ed 53%,#e5f2e6 100%);box-shadow:0 14px 38px rgba(40,100,54,.055);isolation:isolate}
+.joyful-hero:before{width:470px;height:470px;right:0;top:-345px;border-color:rgba(55,126,73,.12);box-shadow:0 0 0 38px rgba(49,130,72,.035),0 0 0 82px rgba(49,130,72,.025),0 0 0 130px rgba(49,130,72,.018)}
+.hero-glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(1px)}
+.hero-glow-one{width:250px;height:250px;left:-150px;bottom:-190px;background:rgba(194,222,171,.24)}
+.hero-glow-two{width:190px;height:190px;right:30%;top:-155px;background:rgba(255,255,255,.35)}
+.hero-copy{max-width:650px;padding:7px 0 4px;z-index:2}
+.hero-welcome{background:rgba(255,255,255,.72);border-color:#dce9d6;color:#3d7850;font-size:8px;letter-spacing:1.3px;padding:7px 11px}
+.welcome-spark{color:#c48e3d}
+.joyful-hero h1{font-size:clamp(35px,4.1vw,54px);line-height:1.01;letter-spacing:-2.8px;color:#183c2a;margin:14px 0 12px;font-weight:850}
+.joyful-hero h1 em{color:#348052}.joyful-hero h1 em:after{border-color:#d5b56e;height:8px;bottom:-6px;border-top-width:3px}
+.joyful-hero .hero-copy>p{max-width:540px;font-size:13px;line-height:1.7;color:#5e7565}
+.hero-actions{gap:10px;margin-top:19px}.hero-primary{min-height:44px;padding:12px 18px;border-radius:13px;font-size:11px;box-shadow:0 9px 20px rgba(28,105,63,.2)}
+.hero-secondary{min-height:44px;padding:11px 16px;border:1px solid #d4e4d2;background:rgba(255,255,255,.73);color:#3d6648;border-radius:13px}
+.hero-reassurance{margin-top:15px;color:#708775;font-size:9px}.reassurance-dot{background:#58a96e;box-shadow:0 0 0 4px rgba(88,169,110,.13)}
+.hero-art{min-height:222px;overflow:visible;align-self:center}.art-sun{width:255px;height:255px;right:13%;top:-3px;background:radial-gradient(circle at 42% 36%,#fff9df 0%,#f4e7b9 56%,rgba(244,231,185,.12) 74%)}
+.art-orbit-one{width:360px;height:220px;right:0;top:16px;border-color:rgba(63,128,75,.18)}.art-orbit-two{width:302px;height:187px;right:30px;top:31px}
+.botanical-art{width:min(100%,520px);height:270px;filter:drop-shadow(0 20px 17px rgba(52,94,52,.14));animation:plantFloat 7s ease-in-out infinite}
+.art-float{padding:10px 13px;border-radius:15px;background:rgba(255,255,255,.94);border-color:#dce9d8;box-shadow:0 12px 28px rgba(42,87,49,.12)}
+.art-float-top{top:3px;right:1px}.art-float-bottom{bottom:2px;left:0}.float-icon{background:#f8eed4;color:#a97928}.float-number{color:#28764b}
+.hero-bottom{gap:8px;border-top:1px solid rgba(170,203,164,.58);padding-top:11px;margin-top:0;z-index:2}.hero-step{gap:9px}.step-icon{width:29px;height:29px;border-radius:10px;background:rgba(255,255,255,.78);border-color:#dbe8d6;color:#36764b}.hero-step b{color:#365a40;font-size:9px}.hero-step small{color:#788d7d;font-size:8px}.hero-note-pill{background:rgba(255,255,255,.65);color:#896e3b;border:1px solid rgba(226,215,181,.55)}
+.section-head{margin:23px 0 14px;align-items:flex-end}.section-head h2{font-size:23px;letter-spacing:-.9px;color:#1b422d}.section-head p{color:#738477;font-size:11px;line-height:1.55}
+.card{border:1px solid #e0e9df;border-radius:20px;padding:21px;background:rgba(255,255,255,.96);box-shadow:0 3px 13px rgba(31,76,43,.035),0 16px 38px rgba(31,76,43,.035);transition:transform .22s,border-color .22s,box-shadow .22s}
+.card:hover{border-color:#cadfcb;box-shadow:0 9px 26px rgba(31,76,43,.065),0 20px 48px rgba(31,76,43,.04)}
+.card h3{font-size:15px;color:#234a32}.card-sub{font-size:10px;color:#738477;line-height:1.65}
+.scan-grid{grid-template-columns:minmax(310px,.92fr) minmax(390px,1.08fr);gap:18px}
+.field{gap:7px;margin-bottom:12px}.field label{color:#415e4b;font-size:10px}.field input,.field select,.field textarea{background:#fcfefb;border:1px solid #d4e1d4;border-radius:11px;color:#213b2b;padding:11px 13px;font-size:12px}.field input::placeholder,.field textarea::placeholder{color:#829187}
+.upload{min-height:170px;border:1.5px dashed #aecaaf;border-radius:17px;background:linear-gradient(145deg,#fbfef9,#eff7eb);padding:18px;transition:background .22s,border-color .22s,box-shadow .22s,transform .22s}
+.upload:hover,.upload.drag{background:linear-gradient(145deg,#f1faed,#e5f4e4);border-color:#31905b;box-shadow:0 10px 26px rgba(41,128,70,.10);transform:translateY(-2px)}
+.upload-icon{width:47px;height:47px;border-radius:15px;background:linear-gradient(145deg,#e5f4e4,#d8edd9);color:#23784a;box-shadow:0 7px 16px rgba(50,126,76,.10)}
+.upload strong{color:#244f34;font-size:13px}.upload span{color:#617969;font-size:11px}.upload .format{color:#788b7d;font-size:9px;margin-top:9px}
+.preview{border:1px solid #dce8dc;border-radius:15px;background:#f8fbf6;padding:9px}.preview img{max-height:245px;border-radius:10px}
+.toggle-line{color:#526c59;font-size:10px;padding:10px 0}.toggle-line input{accent-color:#23784a}
+.btn{border-radius:12px;font-weight:760;transition:transform .18s,background .18s,border-color .18s,color .18s,box-shadow .18s}
+.btn-primary{background:linear-gradient(135deg,#2c8654,#1c6842);border-color:#1c6842;box-shadow:0 7px 18px rgba(28,105,63,.17)}
+.btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#216f46,#145537);box-shadow:0 10px 23px rgba(28,105,63,.22);transform:translateY(-2px)}
+.btn-secondary{background:#eff7ed;border-color:#d7e7d4;color:#276841}.btn-secondary:hover:not(:disabled){background:#216f46;border-color:#216f46;color:#fff;transform:translateY(-1px)}
+.btn-ghost{color:#477151}.btn-ghost:hover:not(:disabled){background:#e8f4e7;border-color:#cadfca;color:#165737;transform:translateY(-1px)}
+.btn-arrow{display:inline-block;transition:transform .2s}.btn:hover .btn-arrow{transform:translateX(4px)}
+.result-empty{min-height:300px}.joyful-empty{min-height:300px!important;border-radius:18px!important;border:1px dashed #d4e4d1!important;background:radial-gradient(circle at 50% 0%,#fffefa,#f5faf1 77%)!important;padding:23px!important}
+.empty-art{width:220px;height:145px;margin:0 auto 5px}.empty-art-sun{background:linear-gradient(145deg,#fff4ca,#f5e5b1)}
+.joyful-empty>strong{font-size:14px;color:#285239}.joyful-empty>p{font-size:10px;line-height:1.65;color:#75877a}.empty-hints span{background:#eef6e9;border-color:#dcebd8;color:#597a60}
+.badge{background:#edf6eb;border-color:#dcebd8;color:#477653}
+.status{border-radius:12px}.progress{border-radius:14px;background:#f5faf3;border:1px solid #e1ecdf;padding:13px}
+.quality-panel{border-radius:14px}.two-col{gap:18px}.stats{gap:13px}.stat{border-radius:17px;border-color:#e0e9df;background:#fff;box-shadow:0 6px 19px rgba(31,76,43,.04)}
+.guide-card{border-radius:18px;border-color:#e0e9df;background:#fff;box-shadow:0 7px 21px rgba(31,76,43,.035)}
+.note-box{border-radius:15px;background:#f0f7ed;border-color:#dcebd8;color:#5e7563}
+.table-wrap{border-radius:14px}.empty{border-radius:14px;background:#f8fbf6;color:#7c8b7f}
+.icon-btn{border-radius:12px;transition:.18s}.icon-btn:hover{background:#e7f4e5;border-color:#c6ddc8;color:#1c7046;transform:translateY(-1px)}
+.mobile-overlay{background:rgba(10,35,22,.42)}
+.toast{box-shadow:0 12px 36px rgba(16,55,36,.18);border-radius:14px}
+@media(max-width:1120px){.content{padding-left:25px;padding-right:25px}.joyful-hero{grid-template-columns:minmax(0,1fr) minmax(280px,.86fr);padding:25px 26px 15px}.joyful-hero h1{font-size:clamp(34px,4.5vw,48px)}.scan-grid{grid-template-columns:minmax(290px,.9fr) minmax(340px,1.1fr)}}
+@media(max-width:860px){.sidebar{transform:translateX(-100%);transition:transform .25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu-btn{display:grid}.joyful-hero{grid-template-columns:1fr;min-height:unset}.hero-art{min-height:220px;max-width:520px;width:100%;margin:0 auto}.botanical-art{height:235px}.scan-grid{grid-template-columns:1fr}.result-empty{min-height:250px}}
+@media(max-width:640px){.content{padding:15px 13px 38px}.topbar{height:60px;padding:0 14px}.edition-pill{display:none}.joyful-hero{padding:22px 18px 14px;border-radius:21px;gap:0}.joyful-hero h1{font-size:36px;letter-spacing:-1.8px}.hero-art{min-height:185px;margin-top:8px}.botanical-art{height:200px}.art-sun{width:175px;height:175px;right:22%;top:8px}.art-orbit-one{width:265px;height:160px;right:4%;top:25px}.art-orbit-two{width:230px;height:140px;right:12%;top:40px}.art-float-top{right:0;top:0;transform:scale(.86);transform-origin:top right}.art-float-bottom{left:0;bottom:0;transform:scale(.86);transform-origin:bottom left}.hero-bottom{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:11px}.hero-note-pill{display:none}.section-head{align-items:flex-start;flex-direction:column;gap:8px}.scan-grid{gap:13px}.card{padding:16px;border-radius:17px}.upload{min-height:160px}.joyful-empty{min-height:260px!important}.empty-art{transform:scale(.88);margin-top:-5px;margin-bottom:-2px}.action-row{gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <div class="mobile-overlay" id="mobileOverlay"></div>
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5C12 3 5 6.8 5 13.3c0 3.3 2 5.2 4.9 5.2 6.2 0 9.5-7.4 10.6-15Z"/><path d="M3.5 21c3.2-5.7 7.4-9.5 13.8-13.1"/><path d="M10 16c-.4-2.1-1.4-3.6-3.4-4.7"/></svg></div><div><div class="brand-name">AgriScan AI</div><div class="brand-sub">Plant health intelligence</div></div></div>
-  <div class="nav-caption">Workspace</div>
-  <nav class="nav" id="nav">
-    <button class="active" data-view="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 15c0-4 3-7 9-7-1 6-4 9-8 9M8 17l5-5"/></svg>Leaf scanner</button>
-    <button data-view="batch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg>Batch screening</button>
-  </nav>
-  <div class="nav-caption" style="margin-top:20px">Field records</div>
-  <nav class="nav">
-    <button data-view="garden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21V11M12 14c-5 0-8-3-8-8 5 0 8 3 8 8ZM12 10c0-4 2.5-7 8-7 0 5-3 8-8 8"/><path d="M5 21h14"/></svg>My garden</button>
-    <button data-view="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Scan history</button>
-    <button data-view="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 5-7"/><path d="M16 6h3v3"/></svg>Field insights</button>
-  </nav>
-  <div class="nav-caption" style="margin-top:20px">Knowledge</div>
-  <nav class="nav"><button data-view="care"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.7 7.5 9.5 4.5-1.8 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>Plant care guide</button></nav>
-  <div class="sidebar-bottom"><div class="side-note"><strong>Observe first. Act carefully.</strong><p>AI screening can help organise observations. Confirm important findings before treatment decisions.</p></div><div class="side-foot">AgriScan AI · Version 2 workspace<br>Screening support · Not a diagnosis</div></div>
+<div class="brand"><div class="brand-mark"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M20.5 3.5C12 3 5 6.8 5 13.3c0 3.3 2 5.2 4.9 5.2 6.2 0 9.5-7.4 10.6-15Z"></path><path d="M3.5 21c3.2-5.7 7.4-9.5 13.8-13.1"></path><path d="M10 16c-.4-2.1-1.4-3.6-3.4-4.7"></path></svg></div><div><div class="brand-name">AgriScan AI</div><div class="brand-sub">Plant health intelligence</div></div></div>
+<div class="nav-caption">Workspace</div>
+<nav class="nav" id="nav">
+<button class="active" data-view="scan"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"></path><path d="M8 15c0-4 3-7 9-7-1 6-4 9-8 9M8 17l5-5"></path></svg>Leaf scanner</button>
+<button data-view="batch"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="7" rx="1.5" width="8" x="3" y="4"></rect><rect height="7" rx="1.5" width="8" x="13" y="4"></rect><rect height="7" rx="1.5" width="8" x="3" y="13"></rect><rect height="7" rx="1.5" width="8" x="13" y="13"></rect></svg>Batch screening</button>
+</nav>
+<div class="nav-caption" style="margin-top:20px">Field records</div>
+<nav class="nav">
+<button data-view="garden"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 21V11M12 14c-5 0-8-3-8-8 5 0 8 3 8 8ZM12 10c0-4 2.5-7 8-7 0 5-3 8-8 8"></path><path d="M5 21h14"></path></svg>My garden</button>
+<button data-view="history"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></svg>Scan history</button>
+<button data-view="insights"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 19V5M4 19h17"></path><path d="m7 15 4-4 3 2 5-7"></path><path d="M16 6h3v3"></path></svg>Field insights</button>
+</nav>
+<div class="nav-caption" style="margin-top:20px">Knowledge</div>
+<nav class="nav"><button data-view="care"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.7 7.5 9.5 4.5-1.8 7.5-5 7.5-9.5V6L12 3Z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>Plant care guide</button></nav>
+<div class="sidebar-bottom"><div class="side-note"><strong>Observe first. Act carefully.</strong><p>AI screening can help organise observations. Confirm important findings before treatment decisions.</p></div><div class="side-foot">AgriScan AI · Version 2 workspace<br/>Screening support · Not a diagnosis</div></div>
 </aside>
 <main class="main">
-  <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="crumb">AgriScan AI <span style="color:#b3bdb5">/</span> <strong id="crumbName">Leaf scanner</strong></div></div><div class="top-right"><span class="service-pill"><i class="service-dot"></i><span id="serviceText">Workspace ready</span></span></div></header>
-  <div class="content">
-    <section class="hero joyful-hero" aria-labelledby="welcomeTitle">
-      <div class="hero-glow hero-glow-one" aria-hidden="true"></div><div class="hero-glow hero-glow-two" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <div class="hero-welcome"><span class="welcome-spark" aria-hidden="true">✦</span> A LITTLE MORE JOY IN YOUR GROWING DAY</div>
-        <h1 id="welcomeTitle">Every leaf has a story.<br><em>Let's look closer.</em></h1>
-        <p>A brighter, calmer place to notice changes, explore plant-health screening results, and keep your growing journey organised.</p>
-        <div class="hero-actions">
-          <button class="btn btn-primary hero-primary" id="heroStartBtn" type="button">Start a leaf scan <span class="btn-arrow" aria-hidden="true">→</span></button>
-          <button class="btn btn-ghost hero-secondary" id="heroGardenBtn" type="button"><span class="hero-secondary-icon" aria-hidden="true">♡</span> Visit my garden</button>
-        </div>
-        <div class="hero-reassurance"><span class="reassurance-dot"></span> Thoughtful observations. Clearer next steps. Care that keeps growing.</div>
-      </div>
-      <div class="hero-art" aria-label="Decorative botanical illustration">
-        <div class="art-sun"></div><div class="art-orbit art-orbit-one"></div><div class="art-orbit art-orbit-two"></div>
-        <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✧</div><div class="art-spark spark-three">✦</div>
-        <svg class="botanical-art" viewBox="0 0 560 390" role="img" aria-label="Illustration of a flourishing green plant">
-          <defs>
-            <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BCB8B"/><stop offset="1" stop-color="#2E8655"/></linearGradient>
-            <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C0DFA6"/><stop offset="1" stop-color="#5EAA71"/></linearGradient>
-            <linearGradient id="potG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8A47A"/><stop offset="1" stop-color="#C97955"/></linearGradient>
-            <linearGradient id="stemG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#236743"/><stop offset="1" stop-color="#68A96A"/></linearGradient>
-          </defs>
-          <ellipse cx="294" cy="350" rx="154" ry="18" fill="#8CB58C" opacity=".16"/>
-          <path d="M280 300C276 246 274 192 294 124" fill="none" stroke="url(#stemG)" stroke-width="8" stroke-linecap="round"/>
-          <path d="M282 252C235 217 203 183 177 136M283 218C328 185 354 151 374 108M282 282C231 269 195 246 164 210M286 174C252 147 239 116 235 83" fill="none" stroke="#4E9561" stroke-width="5.5" stroke-linecap="round"/>
-          <path d="M177 136C116 129 79 83 92 39c55-1 105 28 108 82-6 10-14 14-23 15Z" fill="url(#leafA)"/>
-          <path d="M374 108c25-56 82-76 126-43-9 54-47 91-105 83-10-10-16-23-21-40Z" fill="url(#leafB)"/>
-          <path d="M164 210c-54-24-92-8-111 35 34 44 83 54 128 20 4-17-2-36-17-55Z" fill="url(#leafB)"/>
-          <path d="M235 83c-13-48 12-83 51-83 25 37 22 78-18 111-14 0-25-9-33-28Z" fill="url(#leafA)"/>
-          <path d="M294 124c43-35 91-33 112 2-19 45-57 64-104 38-8-12-11-26-8-40Z" fill="url(#leafA)"/>
-          <path d="M282 282c-37-30-77-30-101 0 20 41 57 57 99 34 6-10 7-22 2-34Z" fill="#79B879"/>
-          <g fill="none" stroke="#E5F3D9" stroke-width="2.3" stroke-linecap="round" opacity=".82">
-            <path d="M190 130c-31-27-61-48-88-79M190 130c-23-9-48-13-75-12M390 135c28-28 61-48 96-59M390 135c19-8 43-13 72-13M174 247c-30-8-62-9-94-2M174 247c-22-19-43-33-62-40M270 96c-12-26-17-51-16-76M299 164c26-19 53-28 81-30M270 302c-20-16-41-26-65-30"/></g>
-          <path d="M207 301h163l-17 73c-3 13-14 21-27 21h-76c-13 0-24-8-27-21l-16-73Z" fill="url(#potG)"/>
-          <path d="M198 291c0-7 6-12 13-12h155c7 0 13 5 13 12v12H198v-12Z" fill="#D68B63"/>
-          <path d="M229 319h112" stroke="#F7C6A4" stroke-width="5" stroke-linecap="round" opacity=".65"/>
-          <path d="M236 344h98" stroke="#B96549" stroke-width="3" stroke-linecap="round" opacity=".35"/>
-          <g transform="translate(402 253)"><circle r="25" fill="#FFF4CE"/><path d="M0-15c5 8 8 13 0 18-8-5-5-10 0-18Z" fill="#E8B85B"/><path d="M15 0c-8 5-13 8-18 0 5-8 10-5 18 0Z" fill="#E8B85B"/><path d="M0 15c-5-8-8-13 0-18 8 5 5 10 0 18Z" fill="#E8B85B"/><path d="M-15 0c8-5 13-8 18 0-5 8-10 5-18 0Z" fill="#E8B85B"/><circle r="5" fill="#D8913D"/></g>
-          <g transform="translate(139 285)"><circle r="15" fill="#F6D9C3"/><circle r="5" fill="#D8913D"/><path d="M0-22v-7M0 22v7M-22 0h-7M22 0h7" stroke="#E7AD79" stroke-width="3" stroke-linecap="round"/></g>
-        </svg>
-        <div class="art-float art-float-top"><span class="float-icon">✿</span><span><b>Grow with care</b><small>One observation at a time</small></span></div>
-        <div class="art-float art-float-bottom"><span class="float-number">38</span><span><b>Model classes</b><small>Explore supported outputs</small></span></div>
-      </div>
-      <div class="hero-bottom">
-        <div class="hero-step"><span class="step-icon">01</span><span><b>Take a closer look</b><small>Start with a clear photograph</small></span></div>
-        <div class="hero-step"><span class="step-icon">02</span><span><b>Understand the signals</b><small>Review possible model matches</small></span></div>
-        <div class="hero-step"><span class="step-icon">03</span><span><b>Keep growing</b><small>Save notes and follow up</small></span></div>
-        <div class="hero-note-pill"><span aria-hidden="true">☼</span> A little care goes a long way.</div>
-      </div>
-    </section>
-
-    <section class="view active" id="view-scan">
-      <div class="section-head"><div><h2>Leaf health scanner</h2><p>Start with a clear close-up image. Review the ranked model outputs and supporting photo observations.</p></div><span class="badge">Single-image analysis</span></div>
-      <div class="scan-grid">
-        <div class="card">
-          <h3>New plant screening</h3><p class="card-sub">Good photographs make the results easier to interpret. Use natural light and keep the leaf in focus.</p>
-          <div class="field"><label for="plantName">Plant or plot label <span class="muted">· optional</span></label><input id="plantName" maxlength="100" placeholder="e.g. Tomato · North plot"></div>
-          <input id="leafFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-          <div class="upload" id="dropzone" role="button" tabindex="0" aria-label="Choose a leaf photograph"><div class="upload-inner"><div class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></div><strong>Drop a leaf photograph here</strong><span>or select an image from your device</span><div class="format">JPG · PNG · WEBP · automatically resized before upload</div></div></div>
-          <div class="preview" id="previewWrap"><img id="preview" alt="Selected plant leaf"><div class="preview-tools"><span id="previewName">Selected photograph</span><button class="btn btn-ghost" id="clearImage" type="button">Remove image</button></div></div>
-          <label class="toggle-line"><input type="checkbox" id="withGradcam"><span><strong style="color:#526b59">Generate model attention overlay</strong><br><span class="muted">Optional visual aid · takes longer and may not be available for every model layer.</span></span></label>
-          <div class="action-row"><button class="btn btn-primary btn-block" id="analyzeBtn" disabled>Analyse leaf <span class="btn-arrow" aria-hidden="true">→</span></button><button class="btn btn-secondary" id="qualityBtn" disabled>Photo check</button></div>
-          <div class="progress" id="scanProgress"><div class="progress-head"><strong id="progressTitle">Preparing your image</strong><span id="progressPct">Step 1 of 3</span></div><div class="progress-track"><i></i></div><div class="progress-step" id="progressDetail">Resizing the photograph for efficient transfer.</div></div>
-          <div class="status" id="scanStatus" role="status" aria-live="polite"></div>
-          <div class="quality-panel" id="qualityPanel"></div>
-        </div>
-        <div class="card"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div><h3>Screening report</h3><p class="card-sub">A structured view of the model's output and photo observations.</p></div><span class="badge">Results workspace</span></div><div class="result-empty joyful-empty" id="resultEmpty"><div class="empty-art" aria-hidden="true"><div class="empty-art-sun"></div><svg viewBox="0 0 230 150" fill="none"><path d="M113 133C110 102 117 77 130 43" stroke="#43865A" stroke-width="5" stroke-linecap="round"/><path d="M116 104C91 84 75 66 68 43M122 82C147 67 166 49 174 25M113 120C88 116 68 104 51 87" stroke="#5E9E6D" stroke-width="4" stroke-linecap="round"/><path d="M68 43C38 43 20 22 28 3c31 0 53 13 54 41-4 5-8 2-14-1Z" fill="#8BC18C"/><path d="M174 25c17-27 43-29 56-10-8 28-27 42-54 33-4-6-5-14-2-23Z" fill="#5DA875"/><path d="M51 87C26 70 7 80 1 99c20 20 42 22 58 5 1-7-2-12-8-17Z" fill="#B3D69B"/><path d="M90 136h73l-8 13h-57l-8-13Z" fill="#DDA17A"/><path d="M87 130c0-4 4-7 8-7h73c4 0 8 3 8 7v7H87v-7Z" fill="#E8B28A"/></svg><span class="empty-spark empty-spark-one">✦</span><span class="empty-spark empty-spark-two">✧</span></div><strong>Your next little discovery starts here</strong><p>Choose a leaf photograph and we'll organise the model's suggestions, photo observations and thoughtful next steps in one place.</p><div class="empty-hints"><span><i>✓</i> Clear close-up</span><span><i>✓</i> Natural light</span><span><i>✓</i> One leaf at a time</span></div></div><div id="resultContent" class="result-content hidden"></div></div>
-      </div>
-    </section>
-
-    <section class="view" id="view-batch">
-      <div class="section-head"><div><h2>Batch screening</h2><p>Compare several photographs from the same plant group or plot in one organised table.</p></div><span class="badge">Up to 5 photographs</span></div>
-      <div class="card"><div class="form-grid"><div class="field"><label for="batchPlant">Plant or plot label</label><input id="batchPlant" maxlength="100" placeholder="e.g. Tomato greenhouse · Row 2"></div><div class="field"><label for="batchFiles">Choose photographs</label><input id="batchFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple></div></div><p class="muted">Images are resized in your browser before transfer. The compressed batch must stay below 4 MB in total.</p><div class="action-row"><button class="btn btn-primary" id="batchBtn">Analyse selected images</button><button class="btn btn-secondary" id="batchCsvBtn" disabled>Export batch CSV</button></div><div class="status" id="batchStatus" role="status"></div><div id="batchResults" style="margin-top:14px"></div></div>
-    </section>
-
-    <section class="view" id="view-garden">
-      <div class="section-head"><div><h2>My garden</h2><p>Keep crop observations, location notes and recheck reminders together.</p></div><div class="section-tools"><button class="btn btn-secondary" id="gardenRefresh">Refresh records</button><button class="btn btn-ghost" id="gardenExport">Export CSV</button></div></div>
-      <div class="two-col"><div class="card"><h3>Add a plant record</h3><p class="card-sub">Create a simple record for a plant, bed or plot you want to monitor.</p><div class="field"><label for="gardenName">Plant or plot name</label><input id="gardenName" placeholder="e.g. Tomato A"></div><div class="field"><label for="gardenCrop">Crop type</label><input id="gardenCrop" placeholder="e.g. Tomato"></div><div class="field"><label for="gardenLocation">Location note</label><input id="gardenLocation" placeholder="e.g. North field · Bed 3"></div><div class="field"><label for="gardenNotes">Observation notes</label><textarea id="gardenNotes" placeholder="Planting date, visible symptoms or field context"></textarea></div><button class="btn btn-primary" id="addGarden">Add plant record</button><div class="status" id="gardenStatus" role="status"></div></div>
-      <div class="card"><h3>Follow-up reminder</h3><p class="card-sub">Schedule a recheck. Reminders are stored in this workspace; automatic push notifications are not enabled.</p><div class="field"><label for="reminderPlant">Garden record</label><select id="reminderPlant"><option value="">Load garden records first</option></select></div><div class="field"><label for="reminderDate">Reminder date</label><input id="reminderDate" type="date"></div><div class="field"><label for="reminderMessage">Reminder note</label><input id="reminderMessage" maxlength="300" value="Recheck the plant and take a new photograph"></div><button class="btn btn-primary" id="addReminder">Save reminder</button><div class="status" id="reminderStatus" role="status"></div></div></div>
-      <div class="card" style="margin-top:15px"><div class="section-head" style="margin:0"><div><h3>Plant records</h3><p>Latest available screening summary for each saved plant.</p></div></div><div class="table-wrap" id="gardenTable"><div class="empty">Your garden records will appear here.</div></div></div>
-      <div class="card" style="margin-top:15px"><h3>Upcoming reminders</h3><p class="card-sub">A practical list of scheduled follow-up observations.</p><div class="list" id="reminderList"><div class="empty">No reminders loaded.</div></div></div>
-    </section>
-
-    <section class="view" id="view-history">
-      <div class="section-head"><div><h2>Scan history</h2><p>Review previous screenings from this browser session or connected storage.</p></div><button class="btn btn-secondary" id="historyExport">Export history CSV</button></div>
-      <div class="card"><div class="toolbar"><div class="field"><label for="historyQuery">Search records</label><input id="historyQuery" placeholder="Search plant, prediction or file name"></div><button class="btn btn-primary" id="historySearch">Search</button><button class="btn btn-ghost" id="historyClear">Clear</button></div><div class="muted" id="historyMode" style="margin-top:8px"></div><div class="table-wrap" id="historyTable"><div class="empty">Your scan history will appear here.</div></div></div>
-    </section>
-
-    <section class="view" id="view-insights">
-      <div class="section-head"><div><h2>Field insights</h2><p>Explore the screening records collected in your workspace. These charts describe model outputs, not field accuracy.</p></div><button class="btn btn-secondary" id="analyticsRefresh">Refresh insights</button></div>
-      <div class="stats"><div class="stat"><div class="label">Screenings recorded</div><div class="value" id="statScans">—</div><div class="foot">Saved scan records</div></div><div class="stat"><div class="label">Mean model score</div><div class="value" id="statMean">—</div><div class="foot">Not measured accuracy</div></div><div class="stat"><div class="label">Distinct model classes</div><div class="value" id="statClasses">—</div><div class="foot">Different top-ranked outputs</div></div><div class="stat"><div class="label">Scores ≥ 80%</div><div class="value" id="statHigh">—</div><div class="foot">Descriptive score threshold</div></div></div>
-      <div class="two-col"><div class="card"><h3>Most frequent predicted classes</h3><p class="card-sub">Count of top-ranked model outputs in saved scans.</p><div class="chart-list" id="classChart"><div class="empty">Run screenings to populate this chart.</div></div></div><div class="card"><h3>Monthly screening activity</h3><p class="card-sub">Number of records created in each month.</p><div class="chart-list" id="monthChart"><div class="empty">Run screenings to populate this chart.</div></div></div></div>
-      <div class="note-box"><strong>Interpretation note.</strong> The average model score and frequency of predicted classes are descriptive summaries only. They do not measure diagnostic accuracy. A reliable accuracy study requires an independent, representative, expert-labelled field dataset and per-class precision, recall, F1-score and calibration analysis.</div>
-    </section>
-
-    <section class="view" id="view-care">
-      <div class="section-head"><div><h2>Plant care & responsible screening</h2><p>Use the workspace to organise observations, then verify important findings with local expertise.</p></div></div>
-      <div class="guide-grid"><div class="guide-card"><h3>01 · Capture a useful photograph</h3><ul><li>Use bright, even natural light and avoid glare.</li><li>Keep the leaf in focus and fill a good part of the frame.</li><li>Photograph several leaves, including apparently healthy ones.</li><li>Take separate photos of the upper and lower leaf surfaces.</li></ul></div><div class="guide-card"><h3>02 · Add field context</h3><ul><li>Record the crop variety and approximate plant age.</li><li>Note recent rain, irrigation and unusual heat.</li><li>Observe whether symptoms are isolated or spreading.</li><li>Compare several plants rather than relying on one leaf.</li></ul></div><div class="guide-card"><h3>03 · Interpret model outputs carefully</h3><p>The model ranks 38 trained classes. Its displayed scores are model outputs, not calibrated disease probabilities. Closely ranked alternatives or a low top-two margin indicate that the output distribution is less separated.</p></div><div class="guide-card"><h3>04 · Before any treatment</h3><p>Do not apply pesticides based only on an AI prediction. Confirm the suspected condition and consult current local agricultural guidance. Use only products registered for the crop and region, strictly according to the label.</p></div><div class="guide-card"><h3>05 · What the photo indicators mean</h3><p>Brightness, contrast, sharpness, green-pixel fraction and image entropy are simple image heuristics. They describe properties of the uploaded photograph and do not prove that an image contains a leaf or quantify disease severity.</p></div><div class="guide-card"><h3>06 · When to ask for help</h3><p>If symptoms are severe, rapidly spreading, or affect many plants, contact a qualified agricultural extension officer or plant-health specialist. A photo-based screening is not a substitute for laboratory or field diagnosis.</p></div></div>
-    </section>
-    <footer class="footer">AgriScan AI · Observe · Screen · Record · Follow up<br>Research prototype · Plant-health screening support, not a confirmed diagnosis</footer>
-  </div>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Open menu" class="icon-btn menu-btn" id="menuBtn"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><div class="crumb">AgriScan AI <span style="color:#b3bdb5">/</span> <strong id="crumbName">Leaf scanner</strong></div></div><div class="top-right"><span class="edition-pill">GARDEN STUDIO</span><span class="service-pill"><i class="service-dot"></i><span id="serviceText">Workspace ready</span></span></div></header>
+<div class="content">
+<section aria-labelledby="welcomeTitle" class="hero joyful-hero">
+<div aria-hidden="true" class="hero-glow hero-glow-one"></div><div aria-hidden="true" class="hero-glow hero-glow-two"></div>
+<div class="hero-copy">
+<div class="hero-welcome">WELCOME TO YOUR GROWING SPACE</div>
+<h1 id="welcomeTitle">A little more care.<br/><em>A lot more growing.</em></h1>
+<p>A beautiful, easy place to explore a leaf, understand what the model noticed, and keep every growing-season observation together.</p>
+<div class="hero-actions">
+<button class="btn btn-primary hero-primary" id="heroStartBtn" type="button">Start a leaf screening <span aria-hidden="true" class="btn-arrow">→</span></button>
+<button class="btn btn-ghost hero-secondary" id="heroGardenBtn" type="button">♡ Explore my garden</button>
+</div>
+<div class="hero-reassurance"><span class="reassurance-dot"></span>A calmer way to notice. A clearer way to care.</div>
+</div>
+<div aria-label="Decorative botanical illustration" class="hero-art">
+<div class="art-sun"></div><div class="art-orbit art-orbit-one"></div><div class="art-orbit art-orbit-two"></div>
+<div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✧</div><div class="art-spark spark-three">✦</div>
+<svg aria-label="Illustration of a flourishing green plant" class="botanical-art" role="img" viewbox="0 0 560 390">
+<defs>
+<lineargradient id="leafA" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9BCB8B"></stop><stop offset="1" stop-color="#2E8655"></stop></lineargradient>
+<lineargradient id="leafB" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#C0DFA6"></stop><stop offset="1" stop-color="#5EAA71"></stop></lineargradient>
+<lineargradient id="potG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#E8A47A"></stop><stop offset="1" stop-color="#C97955"></stop></lineargradient>
+<lineargradient id="stemG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#236743"></stop><stop offset="1" stop-color="#68A96A"></stop></lineargradient>
+</defs>
+<ellipse cx="294" cy="350" fill="#8CB58C" opacity=".16" rx="154" ry="18"></ellipse>
+<path d="M280 300C276 246 274 192 294 124" fill="none" stroke="url(#stemG)" stroke-linecap="round" stroke-width="8"></path>
+<path d="M282 252C235 217 203 183 177 136M283 218C328 185 354 151 374 108M282 282C231 269 195 246 164 210M286 174C252 147 239 116 235 83" fill="none" stroke="#4E9561" stroke-linecap="round" stroke-width="5.5"></path>
+<path d="M177 136C116 129 79 83 92 39c55-1 105 28 108 82-6 10-14 14-23 15Z" fill="url(#leafA)"></path>
+<path d="M374 108c25-56 82-76 126-43-9 54-47 91-105 83-10-10-16-23-21-40Z" fill="url(#leafB)"></path>
+<path d="M164 210c-54-24-92-8-111 35 34 44 83 54 128 20 4-17-2-36-17-55Z" fill="url(#leafB)"></path>
+<path d="M235 83c-13-48 12-83 51-83 25 37 22 78-18 111-14 0-25-9-33-28Z" fill="url(#leafA)"></path>
+<path d="M294 124c43-35 91-33 112 2-19 45-57 64-104 38-8-12-11-26-8-40Z" fill="url(#leafA)"></path>
+<path d="M282 282c-37-30-77-30-101 0 20 41 57 57 99 34 6-10 7-22 2-34Z" fill="#79B879"></path>
+<g fill="none" opacity=".82" stroke="#E5F3D9" stroke-linecap="round" stroke-width="2.3">
+<path d="M190 130c-31-27-61-48-88-79M190 130c-23-9-48-13-75-12M390 135c28-28 61-48 96-59M390 135c19-8 43-13 72-13M174 247c-30-8-62-9-94-2M174 247c-22-19-43-33-62-40M270 96c-12-26-17-51-16-76M299 164c26-19 53-28 81-30M270 302c-20-16-41-26-65-30"></path></g>
+<path d="M207 301h163l-17 73c-3 13-14 21-27 21h-76c-13 0-24-8-27-21l-16-73Z" fill="url(#potG)"></path>
+<path d="M198 291c0-7 6-12 13-12h155c7 0 13 5 13 12v12H198v-12Z" fill="#D68B63"></path>
+<path d="M229 319h112" opacity=".65" stroke="#F7C6A4" stroke-linecap="round" stroke-width="5"></path>
+<path d="M236 344h98" opacity=".35" stroke="#B96549" stroke-linecap="round" stroke-width="3"></path>
+<g transform="translate(402 253)"><circle fill="#FFF4CE" r="25"></circle><path d="M0-15c5 8 8 13 0 18-8-5-5-10 0-18Z" fill="#E8B85B"></path><path d="M15 0c-8 5-13 8-18 0 5-8 10-5 18 0Z" fill="#E8B85B"></path><path d="M0 15c-5-8-8-13 0-18 8 5 5 10 0 18Z" fill="#E8B85B"></path><path d="M-15 0c8-5 13-8 18 0-5 8-10 5-18 0Z" fill="#E8B85B"></path><circle fill="#D8913D" r="5"></circle></g>
+<g transform="translate(139 285)"><circle fill="#F6D9C3" r="15"></circle><circle fill="#D8913D" r="5"></circle><path d="M0-22v-7M0 22v7M-22 0h-7M22 0h7" stroke="#E7AD79" stroke-linecap="round" stroke-width="3"></path></g>
+</svg>
+<div class="art-float art-float-top"><span class="float-icon">✿</span><span><b>A growing companion</b><small>Thoughtful field notes</small></span></div>
+<div class="art-float art-float-bottom"><span class="float-number">38</span><span><b>Model classes</b><small>Explore model outputs</small></span></div>
+</div>
+<div class="hero-bottom">
+<div class="hero-step"><span class="step-icon">01</span><span><b>Look a little closer</b><small>A clear photo comes first</small></span></div>
+<div class="hero-step"><span class="step-icon">02</span><span><b>Understand the signals</b><small>Review possible matches</small></span></div>
+<div class="hero-step"><span class="step-icon">03</span><span><b>Keep growing</b><small>Save notes and recheck</small></span></div>
+<div class="hero-note-pill"><span aria-hidden="true">☼</span> Small observations can make a difference.</div>
+</div>
+</section>
+<section class="view active" id="view-scan">
+<div class="section-head"><div><h2>Leaf health scanner</h2><p>Start with a clear close-up image. Review the ranked model outputs and supporting photo observations.</p></div><span class="badge">Single-image analysis</span></div>
+<div class="scan-grid">
+<div class="card">
+<h3>New plant screening</h3><p class="card-sub">Good photographs make the results easier to interpret. Use natural light and keep the leaf in focus.</p>
+<div class="field"><label for="plantName">Plant or plot label <span class="muted">· optional</span></label><input id="plantName" maxlength="100" placeholder="e.g. Tomato · North plot"/></div>
+<input accept="image/png,image/jpeg,image/webp" hidden="" id="leafFile" type="file"/>
+<div aria-label="Choose a leaf photograph" class="upload" id="dropzone" role="button" tabindex="0"><div class="upload-inner"><div class="upload-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"></path><path d="M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"></path></svg></div><strong>Drop a leaf photograph here</strong><span>or select an image from your device</span><div class="format">JPG · PNG · WEBP · automatically resized before upload</div></div></div>
+<div class="preview" id="previewWrap"><img alt="Selected plant leaf" id="preview"/><div class="preview-tools"><span id="previewName">Selected photograph</span><button class="btn btn-ghost" id="clearImage" type="button">Remove image</button></div></div>
+<label class="toggle-line"><input id="withGradcam" type="checkbox"/><span><strong style="color:#526b59">Generate model attention overlay</strong><br/><span class="muted">Optional visual aid · takes longer and may not be available for every model layer.</span></span></label>
+<div class="action-row"><button class="btn btn-primary btn-block" disabled="" id="analyzeBtn">Analyse leaf <span aria-hidden="true" class="btn-arrow">→</span></button><button class="btn btn-secondary" disabled="" id="qualityBtn">Photo check</button></div>
+<div class="progress" id="scanProgress"><div class="progress-head"><strong id="progressTitle">Preparing your image</strong><span id="progressPct">Step 1 of 3</span></div><div class="progress-track"><i></i></div><div class="progress-step" id="progressDetail">Resizing the photograph for efficient transfer.</div></div>
+<div aria-live="polite" class="status" id="scanStatus" role="status"></div>
+<div class="quality-panel" id="qualityPanel"></div>
+</div>
+<div class="card"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div><h3>Screening report</h3><p class="card-sub">A structured view of the model's output and photo observations.</p></div><span class="badge">Results workspace</span></div><div class="result-empty joyful-empty" id="resultEmpty"><div aria-hidden="true" class="empty-art"><div class="empty-art-sun"></div><svg fill="none" viewbox="0 0 230 150"><path d="M113 133C110 102 117 77 130 43" stroke="#43865A" stroke-linecap="round" stroke-width="5"></path><path d="M116 104C91 84 75 66 68 43M122 82C147 67 166 49 174 25M113 120C88 116 68 104 51 87" stroke="#5E9E6D" stroke-linecap="round" stroke-width="4"></path><path d="M68 43C38 43 20 22 28 3c31 0 53 13 54 41-4 5-8 2-14-1Z" fill="#8BC18C"></path><path d="M174 25c17-27 43-29 56-10-8 28-27 42-54 33-4-6-5-14-2-23Z" fill="#5DA875"></path><path d="M51 87C26 70 7 80 1 99c20 20 42 22 58 5 1-7-2-12-8-17Z" fill="#B3D69B"></path><path d="M90 136h73l-8 13h-57l-8-13Z" fill="#DDA17A"></path><path d="M87 130c0-4 4-7 8-7h73c4 0 8 3 8 7v7H87v-7Z" fill="#E8B28A"></path></svg><span class="empty-spark empty-spark-one">✦</span><span class="empty-spark empty-spark-two">✧</span></div><strong>Your next little discovery starts here</strong><p>Choose a leaf photograph and we'll organise the model's suggestions, photo observations and thoughtful next steps in one place.</p><div class="empty-hints"><span><i>✓</i> Clear close-up</span><span><i>✓</i> Natural light</span><span><i>✓</i> One leaf at a time</span></div></div><div class="result-content hidden" id="resultContent"></div></div>
+</div>
+</section>
+<section class="view" id="view-batch">
+<div class="section-head"><div><h2>Batch screening</h2><p>Compare several photographs from the same plant group or plot in one organised table.</p></div><span class="badge">Up to 5 photographs</span></div>
+<div class="card"><div class="form-grid"><div class="field"><label for="batchPlant">Plant or plot label</label><input id="batchPlant" maxlength="100" placeholder="e.g. Tomato greenhouse · Row 2"/></div><div class="field"><label for="batchFiles">Choose photographs</label><input accept="image/png,image/jpeg,image/webp" id="batchFiles" multiple="" type="file"/></div></div><p class="muted">Images are resized in your browser before transfer. The compressed batch must stay below 4 MB in total.</p><div class="action-row"><button class="btn btn-primary" id="batchBtn">Analyse selected images</button><button class="btn btn-secondary" disabled="" id="batchCsvBtn">Export batch CSV</button></div><div class="status" id="batchStatus" role="status"></div><div id="batchResults" style="margin-top:14px"></div></div>
+</section>
+<section class="view" id="view-garden">
+<div class="section-head"><div><h2>My garden</h2><p>Keep crop observations, location notes and recheck reminders together.</p></div><div class="section-tools"><button class="btn btn-secondary" id="gardenRefresh">Refresh records</button><button class="btn btn-ghost" id="gardenExport">Export CSV</button></div></div>
+<div class="two-col"><div class="card"><h3>Add a plant record</h3><p class="card-sub">Create a simple record for a plant, bed or plot you want to monitor.</p><div class="field"><label for="gardenName">Plant or plot name</label><input id="gardenName" placeholder="e.g. Tomato A"/></div><div class="field"><label for="gardenCrop">Crop type</label><input id="gardenCrop" placeholder="e.g. Tomato"/></div><div class="field"><label for="gardenLocation">Location note</label><input id="gardenLocation" placeholder="e.g. North field · Bed 3"/></div><div class="field"><label for="gardenNotes">Observation notes</label><textarea id="gardenNotes" placeholder="Planting date, visible symptoms or field context"></textarea></div><button class="btn btn-primary" id="addGarden">Add plant record</button><div class="status" id="gardenStatus" role="status"></div></div>
+<div class="card"><h3>Follow-up reminder</h3><p class="card-sub">Schedule a recheck. Reminders are stored in this workspace; automatic push notifications are not enabled.</p><div class="field"><label for="reminderPlant">Garden record</label><select id="reminderPlant"><option value="">Load garden records first</option></select></div><div class="field"><label for="reminderDate">Reminder date</label><input id="reminderDate" type="date"/></div><div class="field"><label for="reminderMessage">Reminder note</label><input id="reminderMessage" maxlength="300" value="Recheck the plant and take a new photograph"/></div><button class="btn btn-primary" id="addReminder">Save reminder</button><div class="status" id="reminderStatus" role="status"></div></div></div>
+<div class="card" style="margin-top:15px"><div class="section-head" style="margin:0"><div><h3>Plant records</h3><p>Latest available screening summary for each saved plant.</p></div></div><div class="table-wrap" id="gardenTable"><div class="empty">Your garden records will appear here.</div></div></div>
+<div class="card" style="margin-top:15px"><h3>Upcoming reminders</h3><p class="card-sub">A practical list of scheduled follow-up observations.</p><div class="list" id="reminderList"><div class="empty">No reminders loaded.</div></div></div>
+</section>
+<section class="view" id="view-history">
+<div class="section-head"><div><h2>Scan history</h2><p>Review previous screenings from this browser session or connected storage.</p></div><button class="btn btn-secondary" id="historyExport">Export history CSV</button></div>
+<div class="card"><div class="toolbar"><div class="field"><label for="historyQuery">Search records</label><input id="historyQuery" placeholder="Search plant, prediction or file name"/></div><button class="btn btn-primary" id="historySearch">Search</button><button class="btn btn-ghost" id="historyClear">Clear</button></div><div class="muted" id="historyMode" style="margin-top:8px"></div><div class="table-wrap" id="historyTable"><div class="empty">Your scan history will appear here.</div></div></div>
+</section>
+<section class="view" id="view-insights">
+<div class="section-head"><div><h2>Field insights</h2><p>Explore the screening records collected in your workspace. These charts describe model outputs, not field accuracy.</p></div><button class="btn btn-secondary" id="analyticsRefresh">Refresh insights</button></div>
+<div class="stats"><div class="stat"><div class="label">Screenings recorded</div><div class="value" id="statScans">—</div><div class="foot">Saved scan records</div></div><div class="stat"><div class="label">Mean model score</div><div class="value" id="statMean">—</div><div class="foot">Not measured accuracy</div></div><div class="stat"><div class="label">Distinct model classes</div><div class="value" id="statClasses">—</div><div class="foot">Different top-ranked outputs</div></div><div class="stat"><div class="label">Scores ≥ 80%</div><div class="value" id="statHigh">—</div><div class="foot">Descriptive score threshold</div></div></div>
+<div class="two-col"><div class="card"><h3>Most frequent predicted classes</h3><p class="card-sub">Count of top-ranked model outputs in saved scans.</p><div class="chart-list" id="classChart"><div class="empty">Run screenings to populate this chart.</div></div></div><div class="card"><h3>Monthly screening activity</h3><p class="card-sub">Number of records created in each month.</p><div class="chart-list" id="monthChart"><div class="empty">Run screenings to populate this chart.</div></div></div></div>
+<div class="note-box"><strong>Interpretation note.</strong> The average model score and frequency of predicted classes are descriptive summaries only. They do not measure diagnostic accuracy. A reliable accuracy study requires an independent, representative, expert-labelled field dataset and per-class precision, recall, F1-score and calibration analysis.</div>
+</section>
+<section class="view" id="view-care">
+<div class="section-head"><div><h2>Plant care &amp; responsible screening</h2><p>Use the workspace to organise observations, then verify important findings with local expertise.</p></div></div>
+<div class="guide-grid"><div class="guide-card"><h3>01 · Capture a useful photograph</h3><ul><li>Use bright, even natural light and avoid glare.</li><li>Keep the leaf in focus and fill a good part of the frame.</li><li>Photograph several leaves, including apparently healthy ones.</li><li>Take separate photos of the upper and lower leaf surfaces.</li></ul></div><div class="guide-card"><h3>02 · Add field context</h3><ul><li>Record the crop variety and approximate plant age.</li><li>Note recent rain, irrigation and unusual heat.</li><li>Observe whether symptoms are isolated or spreading.</li><li>Compare several plants rather than relying on one leaf.</li></ul></div><div class="guide-card"><h3>03 · Interpret model outputs carefully</h3><p>The model ranks 38 trained classes. Its displayed scores are model outputs, not calibrated disease probabilities. Closely ranked alternatives or a low top-two margin indicate that the output distribution is less separated.</p></div><div class="guide-card"><h3>04 · Before any treatment</h3><p>Do not apply pesticides based only on an AI prediction. Confirm the suspected condition and consult current local agricultural guidance. Use only products registered for the crop and region, strictly according to the label.</p></div><div class="guide-card"><h3>05 · What the photo indicators mean</h3><p>Brightness, contrast, sharpness, green-pixel fraction and image entropy are simple image heuristics. They describe properties of the uploaded photograph and do not prove that an image contains a leaf or quantify disease severity.</p></div><div class="guide-card"><h3>06 · When to ask for help</h3><p>If symptoms are severe, rapidly spreading, or affect many plants, contact a qualified agricultural extension officer or plant-health specialist. A photo-based screening is not a substitute for laboratory or field diagnosis.</p></div></div>
+</section>
+<footer class="footer">AgriScan AI · Observe · Screen · Record · Follow up<br/>Research prototype · Plant-health screening support, not a confirmed diagnosis</footer>
+</div>
 </main>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
