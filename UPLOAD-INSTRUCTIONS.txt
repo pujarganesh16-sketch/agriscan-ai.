@@ -1,0 +1,25 @@
+AGRISCAN AI — GARDEN STUDIO CORRECT ROOT HOMEPAGE
+
+IMPORTANT: The previous GitHub commit c45223d contains the GREEN HOVER UPDATE, not the Garden Studio design. It only adds hover CSS to the previous interface and includes a repeated Analyze button row.
+
+THIS PACKAGE CONTAINS THE CORRECT FULL GARDEN STUDIO HOMEPAGE.
+
+Replace only the existing file at:
+  pujarganesh16-sketch/agriscan-ai-vercel/index.html
+
+Do not upload this ZIP archive itself. Extract it first.
+
+Recommended GitHub steps:
+1. Open the repository and click the root-level index.html.
+2. Click Edit (pencil icon).
+3. Replace all existing contents with this package's index.html.
+4. Commit directly to main.
+5. Wait for Vercel to create a NEW deployment from that commit.
+6. Open the production domain and hard refresh with Ctrl+Shift+R.
+
+Before deployment, verify the GitHub index.html contains all three text markers:
+  garden-studio-2026-12
+  GARDEN STUDIO
+  A little more care.
+
+Do not change app.py, pyproject.toml, vercel.json, class_labels.json, agriscan_model.keras, or environment variables.
