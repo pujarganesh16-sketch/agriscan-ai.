@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F6F8F5">
+<meta name="description" content="AgriScan AI — a thoughtful plant-health screening workspace with visual model outputs, photo diagnostics and field records.">
+<title>AgriScan AI — Field Intelligence</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7f4;--paper:#fff;--paper-soft:#f9fbf8;--ink:#17251d;--ink-2:#33463a;--muted:#718076;--line:#e1e9e1;--line-2:#d2dfd3;--green:#1e714b;--green-2:#2e8a5d;--green-dark:#174f37;--mint:#e8f4eb;--mint-2:#f1f8f2;--gold:#c18a32;--gold-bg:#fff7e9;--red:#b64c4c;--red-bg:#fff0ef;--blue:#557b99;--shadow:0 2px 8px rgba(22,53,35,.035),0 18px 42px rgba(22,53,35,.045);--r:18px;--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--font)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(46,138,93,.25);outline-offset:2px}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:248px;padding:24px 17px 18px;background:#fbfcfa;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:12px;padding:1px 8px 26px}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#2b8759,#155337);color:white;box-shadow:0 7px 16px rgba(30,113,75,.18)}.brand-mark svg{width:25px}.brand-name{font-size:17px;font-weight:820;letter-spacing:-.65px}.brand-sub{font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:#839087;font-weight:750}.nav-caption{padding:8px 12px 7px;font-size:9px;font-weight:800;letter-spacing:1.4px;color:#9aa59d;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#66756b;text-align:left;padding:11px 12px;border-radius:11px;font-size:12px;font-weight:690;transition:background .18s,color .18s}.nav button svg{width:17px;height:17px;flex:0 0 17px}.nav button:hover{background:#f0f5f0;color:var(--green-dark)}.nav button.active{background:#e7f2e9;color:var(--green-dark);box-shadow:inset 3px 0 0 var(--green-2)}.sidebar-bottom{margin-top:auto}.side-note{padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#f4f8f2,#fff)}.side-note strong{display:block;color:#385444;font-size:11px}.side-note p{margin:5px 0 0;color:#849087;font-size:10px;line-height:1.5}.side-foot{padding:14px 9px 0;color:#9aa49d;font-size:9px;line-height:1.6}.main{margin-left:248px;min-height:100vh}.topbar{height:70px;padding:0 38px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(255,255,255,.76);backdrop-filter:blur(14px);position:sticky;top:0;z-index:15}.crumb{font-size:11px;color:#8b978e}.crumb strong{color:#405549;font-weight:750}.top-right{display:flex;align-items:center;gap:12px}.service-pill{display:inline-flex;gap:7px;align-items:center;padding:7px 10px;border:1px solid var(--line);background:#fff;border-radius:30px;color:#718076;font-size:10px;font-weight:700}.service-dot{width:7px;height:7px;border-radius:100%;background:#3b9a65;box-shadow:0 0 0 3px #e9f5ec}.icon-btn{border:1px solid var(--line);background:white;border-radius:10px;width:35px;height:35px;color:#627468;display:grid;place-items:center}.icon-btn svg{width:17px}.menu-btn{display:none}.content{max-width:1450px;padding:30px 38px 60px;margin:0 auto}.hero{border-radius:23px;overflow:hidden;position:relative;padding:31px 34px;background:linear-gradient(112deg,#edf5ed 0%,#f7f8f1 56%,#e9f3e8 100%);border:1px solid #dce9dc;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:27px}.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(32,111,72,.1);border-radius:50%;pointer-events:none}.hero:before{width:370px;height:370px;right:8%;top:-264px;box-shadow:0 0 0 35px rgba(32,111,72,.025),0 0 0 75px rgba(32,111,72,.02)}.hero:after{width:160px;height:160px;right:30%;bottom:-137px}.hero-copy{position:relative;z-index:1}.eyebrow{font-size:9px;font-weight:850;color:var(--green-2);letter-spacing:1.65px;text-transform:uppercase}.hero h1{font-size:clamp(26px,3vw,37px);line-height:1.12;letter-spacing:-1.55px;color:#163d2b;margin:9px 0 9px}.hero p{max-width:670px;margin:0;color:#64756a;font-size:13px}.hero-side{position:relative;z-index:1;min-width:185px;padding:15px 17px;background:rgba(255,255,255,.74);border:1px solid rgba(207,224,208,.9);border-radius:15px}.hero-side .big{font-size:23px;font-weight:820;letter-spacing:-1px;color:var(--green-dark)}.hero-side small{display:block;color:#7c8a80;font-size:10px}.view{display:none;animation:rise .22s ease}.view.active{display:block}@keyframes rise{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:24px 0 15px}.section-head h2{margin:0;font-size:21px;letter-spacing:-.7px;color:#1b422e}.section-head p{margin:4px 0 0;color:#849087;font-size:11px}.section-tools{display:flex;gap:8px;align-items:center}.badge{display:inline-flex;align-items:center;padding:6px 9px;border-radius:30px;background:#edf5ee;color:#427252;border:1px solid #dcebe0;font-size:9px;font-weight:800;letter-spacing:.25px}.card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}.card h3{font-size:14px;letter-spacing:-.25px;color:#254b35;margin:0 0 4px}.card-sub{margin:0 0 16px;color:#88948c;font-size:10px}.scan-grid{display:grid;grid-template-columns:minmax(300px,.82fr) minmax(430px,1.18fr);gap:17px;align-items:start}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:10px;font-weight:760;color:#52675a}.field input,.field select,.field textarea{width:100%;background:#fbfdfb;border:1px solid var(--line-2);border-radius:10px;color:#253a2e;padding:10px 12px;font-size:12px;outline:none;transition:border .15s,box-shadow .15s}.field input:focus,.field select:focus,.field textarea:focus{border-color:#77ae88;box-shadow:0 0 0 3px rgba(46,138,93,.1)}.field textarea{min-height:82px;resize:vertical}.muted{color:#89958c;font-size:10px}.upload{min-height:210px;border:1.5px dashed #b8cfbc;border-radius:15px;background:linear-gradient(180deg,#fcfefc,#f5faf5);display:grid;place-items:center;text-align:center;padding:20px;transition:background .18s,border .18s,transform .18s;cursor:pointer}.upload:hover,.upload.drag{background:#eff8f0;border-color:#4a9b68;transform:translateY(-1px)}.upload-inner{max-width:300px}.upload-icon{width:50px;height:50px;border-radius:16px;background:#e8f3e9;color:#2b7a4c;display:grid;place-items:center;margin:0 auto 11px}.upload-icon svg{width:25px}.upload strong{display:block;color:#2b4d37;font-size:12px}.upload span{display:block;margin-top:4px;color:#89968d;font-size:10px}.upload .format{margin-top:12px;font-size:9px;color:#9aa49c}.preview{display:none;position:relative;margin-top:12px;background:#f0f5f0;border-radius:13px;overflow:hidden;border:1px solid var(--line);min-height:120px}.preview img{display:block;width:100%;height:255px;object-fit:contain}.preview-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;background:#fbfdfb;border-top:1px solid var(--line)}.preview-tools span{font-size:10px;color:#738177;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:10px;padding:10px 13px;font-size:10px;font-weight:780;transition:background .15s,border .15s,transform .15s,box-shadow .15s}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.btn-primary{background:#1e714b;color:#fff;box-shadow:0 5px 13px rgba(30,113,75,.16)}.btn-primary:hover:not(:disabled){background:#185a3c;box-shadow:0 7px 17px rgba(30,113,75,.2)}.btn-secondary{background:#f3f8f3;border-color:#deeadf;color:#315d40}.btn-secondary:hover{background:#eaf4eb}.btn-ghost{background:#fff;border-color:var(--line);color:#647369}.btn-danger{background:#fff2f1;border-color:#f1dcda;color:#a84d4a}.btn-block{width:100%}.action-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}.toggle-line{display:flex;align-items:flex-start;gap:8px;margin:13px 0;color:#77847a;font-size:10px}.toggle-line input{accent-color:var(--green);margin-top:2px}.status{display:none;border-radius:11px;padding:10px 12px;font-size:10px;margin-top:12px;border:1px solid #e0e9e0;background:#f5f9f5;color:#526a59}.status.show{display:block}.status.success{border-color:#d5e9d8;background:#eff8f0;color:#316c43}.status.warn{border-color:#f0e2c7;background:#fff8ec;color:#8b641f}.status.error{border-color:#efd8d6;background:#fff2f1;color:#9b4c48}.progress{display:none;gap:8px;margin-top:13px;padding:12px;border:1px solid #deeadf;border-radius:12px;background:#f7fbf7}.progress.show{display:grid}.progress-head{display:flex;justify-content:space-between;font-size:10px;color:#587060}.progress-track{height:5px;border-radius:20px;background:#e5eee5;overflow:hidden}.progress-track i{display:block;height:100%;width:22%;border-radius:20px;background:linear-gradient(90deg,#58a672,#1e714b);animation:progress 3.8s ease-in-out infinite alternate}@keyframes progress{to{width:92%}}.progress-step{font-size:9px;color:#849188}.result-empty{min-height:430px;border:1.5px dashed #d9e5da;background:#fbfdfb;border-radius:15px;display:grid;place-items:center;text-align:center;padding:26px}.result-empty .leaf{width:56px;height:56px;border-radius:18px;background:#eef6ef;color:#6e9a77;display:grid;place-items:center;margin:0 auto 12px}.result-empty svg{width:29px}.result-empty strong{display:block;color:#435d4b;font-size:12px}.result-empty p{max-width:250px;margin:6px auto 0;color:#929d94;font-size:10px}.result-content{display:grid;gap:13px}.result-banner{padding:16px;border-radius:15px;background:linear-gradient(120deg,#eef7ef,#f7faf5);border:1px solid #dcebdd;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.result-kicker{color:#548263;font-size:9px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase}.result-banner h3{font-size:20px;line-height:1.2;letter-spacing:-.55px;color:#19442d;margin:5px 0 5px}.result-banner p{font-size:10px;color:#7b897f;margin:0}.score-ring{width:86px;height:86px;border-radius:50%;background:conic-gradient(#268957 var(--deg),#e1ece2 0);display:grid;place-items:center;flex:0 0 86px;position:relative}.score-ring:before{content:"";position:absolute;inset:7px;background:white;border-radius:50%}.score-ring div{position:relative;z-index:1;text-align:center}.score-ring b{display:block;font-size:17px;line-height:1;color:#244e35}.score-ring span{display:block;margin-top:4px;font-size:8px;color:#89958d;text-transform:uppercase;letter-spacing:.55px}.result-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.result-stat{padding:11px;border:1px solid var(--line);border-radius:12px;background:#fff}.result-stat span{display:block;color:#8a968d;font-size:9px}.result-stat b{display:block;color:#304c39;font-size:15px;letter-spacing:-.3px;margin-top:3px}.result-stat small{font-size:8px;color:#99a39b}.result-columns{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.result-panel{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fff;min-width:0}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.panel-title strong{font-size:11px;color:#365440}.panel-title span{font-size:8px;color:#9aa39c}.prediction{margin:11px 0}.prediction-head{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;margin-bottom:5px;font-size:9px;color:#68776d}.prediction-head b{color:#3d5d47;font-size:9px;white-space:nowrap}.bar{height:7px;background:#edf2ed;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#6aac7b,#24784b);transition:width .55s ease}.insight-note{padding:10px 11px;border-radius:10px;background:#f7faf7;border:1px solid #e6eee6;margin-top:10px}.insight-note strong{display:block;font-size:9px;color:#45654e}.insight-note p{margin:3px 0 0;font-size:9px;color:#7c897f}.photo-viz{display:grid;grid-template-columns:1fr 1fr;gap:9px}.photo-viz figure{margin:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#f7faf7}.photo-viz img{display:block;width:100%;height:165px;object-fit:contain;background:#f2f6f2}.photo-viz figcaption{padding:7px 8px;font-size:8px;color:#718076}.attention-empty{border:1px dashed var(--line-2);border-radius:10px;padding:14px;text-align:center;font-size:9px;color:#87948a;background:#fbfdfb}.attention-empty a{font-weight:750}.quality-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.color-channels{display:grid;gap:9px;margin-top:10px}.color-channel{display:grid;grid-template-columns:48px 1fr 32px;align-items:center;gap:9px;font-size:9px;color:#6d7a70}.color-channel .bar{height:9px}.color-channel b{font-size:9px;text-align:right;color:#52675a}.quality-card{padding:10px;border-radius:11px;border:1px solid var(--line);background:#fbfdfb}.quality-card .q-label{font-size:8px;color:#89958d}.quality-card strong{display:block;font-size:14px;color:#34523c;margin:3px 0}.quality-card .q-hint{font-size:8px;color:#99a29a}.meter{height:4px;border-radius:9px;background:#e9efea;margin-top:7px;overflow:hidden}.meter i{display:block;height:100%;background:#6d9b75;border-radius:9px}.care-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.care-card{padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff}.care-card .care-num{font-size:8px;color:#7d9a82;font-weight:850;letter-spacing:.9px}.care-card h4{font-size:10px;color:#385c43;margin:5px 0}.care-card p{font-size:9px;color:#7a887e;margin:0;line-height:1.55}.warning{padding:10px 12px;border-radius:10px;border:1px solid #f0e3ca;background:#fff9ef;color:#80622d;font-size:9px;line-height:1.55}.result-actions{display:flex;flex-wrap:wrap;gap:8px}.disclaimer{font-size:8px;color:#97a097;line-height:1.5}.quality-panel{margin-top:10px}.quality-panel .quality-grid{margin-top:10px}
+/* workspace sections */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}.stat .label{font-size:9px;color:#89958d}.stat .value{font-size:23px;font-weight:830;letter-spacing:-.8px;color:#285339;margin-top:3px}.stat .foot{font-size:8px;color:#9aa39b;margin-top:2px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}table{width:100%;border-collapse:collapse;min-width:600px;background:#fff}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #edf1ed;font-size:10px;vertical-align:middle}th{color:#819087;font-size:8px;text-transform:uppercase;letter-spacing:.8px;background:#fafcfa}td{color:#526357}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbfdfb}.empty{padding:22px;text-align:center;color:#94a096;font-size:10px}.list{display:grid;gap:8px}.list-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff}.list-item strong{display:block;font-size:10px;color:#405c49}.list-item span{display:block;font-size:9px;color:#909a92;margin-top:3px}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.toolbar .field{flex:1;min-width:180px;margin:0}.chart-list{display:grid;gap:10px}.chart-row{display:grid;grid-template-columns:minmax(95px,1fr) 2.2fr 26px;align-items:center;gap:9px}.chart-row span{font-size:9px;color:#68796e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chart-row b{text-align:right;font-size:9px;color:#536b59}.chart-row .bar{height:8px}.note-box{margin-top:14px;padding:13px 15px;border:1px solid #e8e6d6;background:#fffdf5;color:#776d4e;border-radius:12px;font-size:9px;line-height:1.6}.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.guide-card{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff}.guide-card h3{margin:0 0 6px;font-size:11px;color:#355740}.guide-card p,.guide-card li{font-size:9px;color:#78867c;line-height:1.6}.guide-card ul{padding-left:16px;margin:8px 0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.footer{padding:24px 0 8px;text-align:center;color:#a1aaa3;font-size:9px}.toast{position:fixed;right:24px;bottom:22px;z-index:50;max-width:min(380px,calc(100vw - 30px));padding:12px 15px;border-radius:12px;background:#1f3f2d;color:white;box-shadow:0 12px 32px rgba(18,54,32,.2);font-size:10px;opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:none}.mobile-overlay{display:none}.hidden{display:none!important}
+@media(max-width:1180px){.sidebar{width:220px}.main{margin-left:220px}.content{padding:25px}.topbar{padding:0 25px}.scan-grid{grid-template-columns:minmax(260px,.85fr) minmax(360px,1.15fr)}.result-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:920px){.sidebar{transform:translateX(-100%);transition:transform .22s ease;width:260px;box-shadow:14px 0 40px rgba(15,48,29,.12)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu-btn{display:grid}.mobile-overlay.show{display:block;position:fixed;inset:0;background:rgba(12,35,22,.28);z-index:18}.topbar{padding:0 20px}.content{padding:22px 20px 48px}.scan-grid{grid-template-columns:1fr}.result-empty{min-height:230px}.hero{padding:25px}.hero-side{min-width:150px}}
+@media(max-width:640px){.content{padding:17px 13px 38px}.topbar{height:60px;padding:0 13px}.crumb{font-size:9px}.service-pill{font-size:9px;padding:6px 8px}.hero{display:block;padding:22px 20px;margin-bottom:20px;border-radius:18px}.hero h1{font-size:27px}.hero p{font-size:11px}.hero-side{margin-top:18px;display:inline-block;min-width:0}.section-head{align-items:flex-start;flex-direction:column}.section-tools{width:100%}.card{padding:15px;border-radius:15px}.result-banner{padding:13px}.result-banner h3{font-size:16px}.score-ring{width:72px;height:72px;flex-basis:72px}.score-ring b{font-size:14px}.result-columns,.two-col{grid-template-columns:1fr}.result-stats{grid-template-columns:repeat(2,1fr)}.quality-grid{grid-template-columns:repeat(2,1fr)}.care-grid{grid-template-columns:1fr}.photo-viz img{height:130px}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:12px}.stat .value{font-size:20px}.guide-grid{grid-template-columns:1fr}.three-col{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.chart-row{grid-template-columns:85px 1fr 23px}.toolbar .field{min-width:100%}.action-row .btn{flex:1}.upload{min-height:185px}.preview img{height:210px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* AgriScan AI — Daylight Field UI. Presentation-only: API routes and model behaviour stay unchanged. */
+:root{
+  color-scheme:light;
+  --bg:#F6F8F5;--paper:#FFFFFF;--paper-soft:#EEF2EC;--ink:#142119;--ink-2:#4B5D52;
+  --muted:#6B7D72;--line:#D5DDD2;--line-2:#c7d2c6;--green:#1F6F4A;--green-2:#2e8659;--green-dark:#174d34;
+  --mint:#EAF6EE;--mint-2:#f2f8f3;--gold:#9A5B00;--gold-bg:#FEF4E2;
+  --red:#A63A2B;--red-bg:#FDECE9;--blue:#557b99;
+  --shadow:0 2px 8px rgba(27,54,35,.035),0 14px 36px rgba(27,54,35,.055);
+  --r:18px;--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+html{background:var(--bg);scroll-padding-top:86px}
+body{background:var(--bg);color:var(--ink);font-size:14px}
+::selection{background:#d7eadb;color:#142119}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#edf1eb}::-webkit-scrollbar-thumb{background:#bdcbbd;border:2px solid #edf1eb;border-radius:20px}::-webkit-scrollbar-thumb:hover{background:#9fb5a1}
+a{color:var(--green)}a:hover{color:#174d34}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(31,111,74,.24);outline-offset:3px}
+.app{background:transparent}
+.sidebar{background:#fff;border-right:1px solid var(--line);box-shadow:8px 0 28px rgba(25,55,35,.025)}
+.brand{padding-bottom:27px}.brand-mark{background:linear-gradient(145deg,#2c8558,#165338);box-shadow:0 7px 17px rgba(31,111,74,.18)}
+.brand-name{color:#142119}.brand-sub{color:#718276}
+.nav-caption{color:#829087}.nav button{color:#526257;border:1px solid transparent;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.nav button:hover{background:#f2f6f1;border-color:#e2e9df;color:#174d34;transform:translateX(1px)}
+.nav button.active{background:#EAF6EE;border-color:#d8e8db;color:#174d34;box-shadow:inset 3px 0 0 #1F6F4A}
+.side-note{background:linear-gradient(145deg,#f2f7f1,#fff);border:1px solid var(--line);box-shadow:none}
+.side-note strong{color:#31543c}.side-note p,.side-foot{color:#718276}
+.main{background:transparent;min-width:0}
+.topbar{background:rgba(255,255,255,.88);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 5px 20px rgba(24,48,31,.025)}
+.crumb{color:#6B7D72}.crumb strong{color:#243b2d}.top-right{gap:10px}
+.service-pill{background:#fff;border-color:var(--line);color:#52675a;box-shadow:0 1px 2px rgba(20,40,25,.025)}
+.service-dot{background:#1E7A46;box-shadow:0 0 0 3px #EAF6EE}
+.icon-btn{background:#fff;border-color:var(--line);color:#52675a}.icon-btn:hover{background:#f3f7f2;border-color:#b9cbb9;color:#174d34}
+.content{max-width:1520px;padding-top:23px}
+.hero{background:linear-gradient(112deg,#edf5ed 0%,#f8faf6 58%,#eaf3e9 100%);border:1px solid #d5e2d4;box-shadow:0 10px 30px rgba(34,74,44,.045);padding:22px 28px;margin-bottom:20px}
+.hero:before,.hero:after{border-color:rgba(31,111,74,.10)}.hero:before{box-shadow:0 0 0 35px rgba(31,111,74,.025),0 0 0 75px rgba(31,111,74,.018)}
+.eyebrow{color:#1F6F4A;letter-spacing:1.65px}.hero h1{color:#142d1e;text-shadow:none;margin:7px 0}.hero p{color:#4B5D52;line-height:1.6}
+.hero-side{background:rgba(255,255,255,.82);border:1px solid #d5e2d4;box-shadow:0 4px 16px rgba(30,75,43,.035)}
+.hero-side .big{color:#174d34}.hero-side small{color:#607267;line-height:1.5}
+.section-head{margin:20px 0 13px}.section-head h2{color:#142d1e;font-size:21px;letter-spacing:-.7px}.section-head p{color:#5f7165;line-height:1.55}
+.badge{background:#EAF6EE;color:#1e6a42;border:1px solid #d4e8d8;letter-spacing:.25px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:19px;transition:border-color .18s,box-shadow .18s}
+.card:hover{border-color:#c7d7c6;box-shadow:0 4px 14px rgba(27,54,35,.045),0 18px 40px rgba(27,54,35,.055)}
+.card h3{color:#213b2b;font-size:14px}.card-sub{color:#607267;line-height:1.55}
+.field label{color:#40564a}.field input,.field select,.field textarea{background:#fbfcfa;border:1px solid #cbd7ca;color:#142119;box-shadow:none;border-radius:10px}
+.field input::placeholder,.field textarea::placeholder{color:#6B7D72;opacity:1}.field input:focus,.field select:focus,.field textarea:focus{border-color:#1F6F4A;box-shadow:0 0 0 3px rgba(31,111,74,.10)}
+.field select option{background:#fff;color:#142119}.muted{color:#6B7D72}
+.upload{background:linear-gradient(180deg,#fcfefb,#f3f8f2);border:1.5px dashed #a9c2aa;min-height:190px}
+.upload:hover,.upload.drag{background:#edf7ee;border-color:#1F6F4A;box-shadow:0 0 0 4px rgba(31,111,74,.055),0 10px 24px rgba(30,75,43,.055)}
+.upload-icon{background:#EAF6EE;color:#1F6F4A;border:1px solid #d7e9da}.upload strong{color:#203d2b;font-size:13px}.upload span{color:#4B5D52}.upload .format{color:#6B7D72}
+.preview{background:#f3f6f1;border-color:var(--line)}.preview img{background:#f8faf7}.preview-tools{background:#fbfcfa;border-top-color:var(--line)}.preview-tools span{color:#4B5D52}
+.btn{border-radius:10px;padding:10px 14px;font-size:10px;letter-spacing:.1px}.btn-primary{background:#1F6F4A;color:#fff;box-shadow:0 5px 13px rgba(31,111,74,.14);font-weight:820}
+.btn-primary:hover:not(:disabled){background:#185a3c;box-shadow:0 7px 17px rgba(31,111,74,.17);transform:translateY(-1px)}
+.btn-secondary{background:#EAF6EE;border-color:#d6e8d8;color:#1c5d3b}.btn-secondary:hover{background:#e0f0e3;border-color:#c4dec9;color:#174d34}
+.btn-ghost{background:#fff;border-color:var(--line);color:#4B5D52}.btn-ghost:hover{background:#f4f7f3;border-color:#c7d7c6;color:#174d34}
+.btn-danger{background:#FDECE9;border-color:#f1d4d0;color:#A63A2B}.btn:disabled{opacity:.48;filter:none}
+.toggle-line{color:#4B5D52}.toggle-line input{accent-color:#1F6F4A}.toggle-line strong{color:#31543c!important}
+.status{background:#f4f8f3;border-color:#dbe5d9;color:#40564a}.status.success{background:#EAF6EE;border-color:#cfe6d4;color:#1E7A46}.status.warn{background:#FEF4E2;border-color:#efdcb9;color:#9A5B00}.status.error{background:#FDECE9;border-color:#efcfca;color:#A63A2B}
+.progress{background:#f4f8f3;border-color:#dbe6d9}.progress-head{color:#405c48}.progress-track{background:#e2ebe1}.progress-track i{background:linear-gradient(90deg,#65a77a,#1F6F4A)}.progress-step{color:#6B7D72}
+.result-empty{background:#fbfdf9;border:1.5px dashed #d1ddd0;border-radius:16px}.result-empty .leaf{color:#1F6F4A;background:#EAF6EE;border:1px solid #d9e9db}.result-empty strong{color:#40564a}.result-empty p{color:#6B7D72;line-height:1.65}
+.result-content{gap:13px}.result-panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 8px rgba(27,54,35,.025)}
+.result-banner{background:#fff;border:1px solid var(--line);box-shadow:none}.result-kicker{color:#1F6F4A}.result-banner h3{color:#142119}.result-banner p{color:#6B7D72}
+.score-ring{background:conic-gradient(#1F6F4A var(--deg),#e5ece3 0);filter:none}.score-ring:before{background:#fff}.score-ring b{color:#142119}.score-ring span{color:#6B7D72}
+.result-stats{gap:9px}.result-stat{background:#EEF2EC;border-color:#dce4d9}.result-stat span{color:#4B5D52}.result-stat b{color:#142119}.result-stat small{color:#6B7D72}
+.result-columns{gap:13px}.panel-title strong{color:#203b2b}.panel-title span{color:#6B7D72}
+.prediction-head{color:#40564a}.prediction-head b{color:#142119}.prediction-head span b{color:#1F6F4A!important}
+.bar{background:#e9efe7}.bar i{background:linear-gradient(90deg,#78ad82,#1F6F4A);box-shadow:none}
+.insight-note{background:#EEF2EC;border-color:#dce4d9}.insight-note strong{color:#31543c}.insight-note p{color:#4B5D52}
+.photo-viz figure{background:#f8faf7;border-color:var(--line)}.photo-viz img{background:#f1f5ef}.photo-viz figcaption{color:#6B7D72}
+.attention-empty{background:#f7faf6;border-color:#d5e0d3;color:#52675a}
+.quality-card{background:#f7faf6;border-color:#dce5d9}.quality-card .q-label{color:#4B5D52}.quality-card strong{color:#142119}.quality-card .q-hint{color:#6B7D72}
+.color-channel{color:#4B5D52}.color-channel b{color:#142119}.meter{background:#e5ece3}.meter i{background:linear-gradient(90deg,#8cbb8d,#2e8659)}
+.care-card{background:#fbfcfa;border-color:#dce5d9}.care-card .care-num{color:#1F6F4A}.care-card h4{color:#203b2b}.care-card p{color:#4B5D52;line-height:1.65}
+.warning{background:#FEF4E2;border-color:#efdcb9;color:#80500a}
+.disclaimer{color:#6B7D72}
+.stat{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}.stat .label{color:#6B7D72}.stat .value{color:#1F6F4A}.stat .foot{color:#6B7D72}
+.table-wrap{border-color:var(--line);background:#fff}table{background:#fff}th,td{border-bottom-color:#e8eee6}th{background:#f4f7f2;color:#5e7164}td{color:#40564a}tbody tr:hover{background:#f8fbf7}
+.empty{color:#6B7D72}.list-item{background:#fff;border-color:var(--line)}.list-item strong{color:#203b2b}.list-item span{color:#6B7D72}
+.chart-row span{color:#4B5D52}.chart-row b{color:#203b2b}.chart-row .bar{background:#e5ece3}
+.note-box{background:#FEF4E2;border-color:#efdcb9;color:#80500a}
+.guide-card{background:#fff;border-color:var(--line)}.guide-card h3{color:#203b2b}.guide-card p,.guide-card li{color:#4B5D52}.guide-card ul{color:#4B5D52}
+.footer{color:#6B7D72}.toast{background:#174d34;border:1px solid #246442;color:#fff;box-shadow:0 14px 38px rgba(24,60,36,.18)}
+.mobile-overlay.show{background:rgba(20,33,25,.26);backdrop-filter:blur(2px)}
+input[type="date"]{color-scheme:light}input[type="checkbox"]{accent-color:#1F6F4A}
+/* Report hierarchy: triage first, proof and verdict second, actions before technical detail. */
+.report-context{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 1px 0}
+.report-context-left{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#6B7D72;font-size:10px}
+.report-context-left strong{color:#243b2d;font-weight:760}
+.report-context-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.triage-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid;letter-spacing:.1px}
+.triage-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.triage-healthy{color:#1E7A46;background:#EAF6EE;border-color:#cfe8d5}
+.triage-caution{color:#9A5B00;background:#FEF4E2;border-color:#f0dfbe}
+.triage-high{color:#A63A2B;background:#FDECE9;border-color:#f0d2cd}
+.result-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:12px;align-items:stretch}
+.evidence-card,.verdict-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(27,54,35,.025)}
+.evidence-head,.verdict-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid #e8eee6}
+.evidence-head strong,.verdict-head strong{font-size:11px;color:#203b2b}.evidence-head span,.verdict-head span{font-size:9px;color:#6B7D72}
+.evidence-image{height:218px;background:#EEF2EC;display:grid;place-items:center;overflow:hidden}
+.evidence-image img{width:100%;height:100%;object-fit:contain;background:#f6f8f5}
+.evidence-placeholder{color:#6B7D72;text-align:center;font-size:11px;padding:20px}
+.evidence-controls{display:flex;gap:7px;padding:10px 12px;background:#fbfcfa;border-top:1px solid #e8eee6}
+.evidence-toggle{border:1px solid #d5ddd2;border-radius:8px;background:#fff;color:#4B5D52;padding:7px 10px;font-size:9px;font-weight:750}
+.evidence-toggle.active{background:#EAF6EE;border-color:#c9dfce;color:#1F6F4A}
+.evidence-toggle:disabled{opacity:.45;cursor:not-allowed}
+.evidence-note{padding:10px 13px;color:#6B7D72;font-size:9px;line-height:1.5}
+.verdict-card{padding:16px 17px;display:flex;flex-direction:column;justify-content:space-between}
+.verdict-overline{font-size:9px;font-weight:850;color:#6B7D72;letter-spacing:1px;text-transform:uppercase}
+.verdict-card h3{font-size:clamp(18px,2vw,24px);letter-spacing:-.7px;line-height:1.2;color:#142119;margin:8px 0 4px}
+.verdict-crop{font-size:10px;color:#6B7D72}
+.verdict-score-row{display:flex;align-items:center;gap:15px;margin:19px 0 15px}
+.verdict-score-copy b{display:block;font-size:30px;line-height:1;color:#142119;letter-spacing:-1.1px}
+.verdict-score-copy span{display:block;margin-top:5px;color:#52675a;font-size:10px;font-weight:750}
+.verdict-score-copy small{display:block;margin-top:4px;color:#6B7D72;font-size:9px;line-height:1.4}
+.score-track{height:7px;border-radius:20px;background:#e8eee6;overflow:hidden;margin:0 0 12px}
+.score-track i{display:block;height:100%;background:linear-gradient(90deg,#70a97b,#1F6F4A);border-radius:20px}
+.verdict-explainer{font-size:10px;color:#4B5D52;line-height:1.55;padding:10px 11px;border-radius:10px;background:#f4f7f2;border:1px solid #e2e9df}
+.result-quick-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 2px}
+.result-quick-actions .btn{min-height:35px}
+.action-first .panel-title{margin-bottom:12px}
+.action-first .care-grid{gap:9px}
+.action-first .care-card{padding:13px 14px}
+.action-first .care-card .care-num{font-size:9px;letter-spacing:.65px;font-weight:850}
+.action-first .care-card h4{margin:5px 0 5px;font-size:12px}
+.action-first .care-card p{font-size:10px;margin:0}
+.triage-message{border-radius:11px;padding:10px 12px;font-size:10px;line-height:1.5;border:1px solid;margin-top:10px}
+.triage-message.healthy{background:#EAF6EE;border-color:#d2e8d7;color:#27623c}
+.triage-message.caution{background:#FEF4E2;border-color:#efdfbd;color:#80500a}
+.triage-message.high{background:#FDECE9;border-color:#f0d4cf;color:#8f3328}
+.prediction-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(220px,.88fr);gap:14px}
+.prediction-list{display:grid;gap:12px}
+.prediction{min-width:0}
+.prediction-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:10px}
+.prediction-head span{min-width:0;line-height:1.4}.prediction-head b{flex:0 0 auto;font-variant-numeric:tabular-nums}
+.prediction .bar{height:7px;border-radius:20px;overflow:hidden;background:#edf1eb}
+.prediction .bar i{display:block;height:100%;border-radius:20px;background:var(--prediction-color,#1F6F4A);box-shadow:none}
+.distribution-card{background:#f7faf6;border:1px solid #e1e9df;border-radius:12px;padding:13px}
+.distribution-card h4{font-size:11px;color:#203b2b;margin:0 0 5px}
+.distribution-card p{font-size:9px;color:#6B7D72;margin:0 0 12px;line-height:1.5}
+.distribution-stack{height:13px;display:flex;overflow:hidden;border-radius:20px;background:#e6ece3;margin-bottom:12px}
+.distribution-stack span{display:block;height:100%;min-width:0}
+.distribution-legend{display:grid;gap:7px}
+.distribution-legend-row{display:flex;align-items:flex-start;gap:7px;font-size:9px;color:#4B5D52;line-height:1.35}
+.distribution-legend-row i{width:8px;height:8px;border-radius:3px;flex:0 0 8px;margin-top:2px}
+.distribution-legend-row b{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;color:#203b2b}
+.diagnostics-drawer{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.diagnostics-drawer summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;font-size:11px;font-weight:800;color:#294b35;background:#fbfcfa}
+.diagnostics-drawer summary::-webkit-details-marker{display:none}
+.diagnostics-drawer summary:after{content:"＋";font-size:16px;color:#1F6F4A;font-weight:500}
+.diagnostics-drawer[open] summary:after{content:"−"}
+.diagnostics-drawer summary span{display:block;font-size:9px;font-weight:500;color:#6B7D72;margin-top:3px}
+.diagnostics-body{padding:14px;border-top:1px solid #e8eee6;display:grid;gap:13px}
+.diagnostics-body .result-panel{box-shadow:none;padding:13px}
+.diagnostic-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.diagnostic-chip{background:#EEF2EC;border:1px solid #dce5d9;border-radius:10px;padding:10px}
+.diagnostic-chip span{display:block;color:#6B7D72;font-size:9px}
+.diagnostic-chip b{display:block;color:#203b2b;font-size:14px;margin-top:3px;font-variant-numeric:tabular-nums}
+.report-footnote{font-size:9px;line-height:1.55;color:#6B7D72}
+@media(max-width:1100px){.result-hero-grid{grid-template-columns:1fr 1fr}.prediction-layout{grid-template-columns:1fr}.evidence-image{height:200px}}
+@media(max-width:920px){.sidebar{box-shadow:18px 0 44px rgba(20,50,28,.16)}.topbar{background:rgba(255,255,255,.95)}.scan-grid{grid-template-columns:1fr}.result-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.content{padding:15px 13px 35px}.hero{border-radius:16px;padding:19px 18px}.hero h1{font-size:26px}.hero p{font-size:11px}.hero-side{margin-top:13px}.card{padding:15px}.result-hero-grid{grid-template-columns:1fr}.evidence-image{height:215px}.verdict-card{padding:15px}.verdict-score-row{margin:14px 0 12px}.prediction-layout{grid-template-columns:1fr}.diagnostic-summary{grid-template-columns:1fr 1fr}.result-quick-actions .btn{flex:1}.action-first .care-grid{grid-template-columns:1fr}.report-context{align-items:flex-start}.result-banner{background:#fff}}
+@media(prefers-reduced-motion:reduce){.card,.nav button,.btn{transition:none!important}.view{animation:none!important}}
+
+
+/* Interaction polish — clear botanical-green hover and arrow motion. */
+:root{
+  --green-hover:#185A3C;
+  --green-hover-soft:#E2F1E5;
+  --green-hover-border:#AFCFB5;
+}
+.btn{
+  position:relative;
+  transform:translateY(0);
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease,
+             box-shadow .18s ease,transform .18s ease;
+}
+.btn-primary:hover:not(:disabled){
+  background:var(--green-hover);
+  color:#fff;
+  border-color:var(--green-hover);
+  box-shadow:0 8px 18px rgba(31,111,74,.22),0 0 0 3px rgba(31,111,74,.08);
+  transform:translateY(-2px);
+}
+.btn-secondary:hover:not(:disabled){
+  background:#1F6F4A;
+  border-color:#1F6F4A;
+  color:#fff;
+  box-shadow:0 6px 15px rgba(31,111,74,.16);
+  transform:translateY(-1px);
+}
+.btn-ghost:hover:not(:disabled){
+  background:var(--green-hover-soft);
+  border-color:var(--green-hover-border);
+  color:#174d34;
+  box-shadow:0 4px 11px rgba(31,111,74,.08);
+  transform:translateY(-1px);
+}
+.btn-danger:hover:not(:disabled){
+  background:#F7E1DE;
+  border-color:#DDA9A2;
+  color:#8E2F25;
+  transform:translateY(-1px);
+}
+.btn-arrow{
+  display:inline-block;
+  margin-left:2px;
+  transition:transform .2s cubic-bezier(.2,.75,.25,1);
+  will-change:transform;
+}
+#analyzeBtn:hover:not(:disabled) .btn-arrow,
+#analyzeBtn:focus-visible:not(:disabled) .btn-arrow{
+  transform:translateX(5px);
+}
+.icon-btn{
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,
+             box-shadow .18s ease,transform .18s ease;
+}
+.icon-btn:hover:not(:disabled){
+  background:#1F6F4A;
+  border-color:#1F6F4A;
+  color:#fff;
+  box-shadow:0 5px 13px rgba(31,111,74,.18);
+  transform:translateY(-1px);
+}
+.nav button:focus-visible,
+.btn:focus-visible,
+.icon-btn:focus-visible{
+  outline:3px solid rgba(31,111,74,.28);
+  outline-offset:3px;
+}
+.nav button:hover:not(.active){
+  background:#EAF6EE;
+  border-color:#D5E7D8;
+  color:#174d34;
+}
+.upload{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.upload:hover,.upload.drag{
+  background:#EDF7EE;
+  border-color:#1F6F4A;
+  box-shadow:0 0 0 4px rgba(31,111,74,.07),0 12px 25px rgba(31,111,74,.08);
+  transform:translateY(-2px);
+}
+@media(hover:none){
+  .btn-primary:active:not(:disabled),.btn-secondary:active:not(:disabled),
+  .btn-ghost:active:not(:disabled),.icon-btn:active:not(:disabled){
+    background:#1F6F4A;color:#fff;border-color:#1F6F4A;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.btn-arrow,.icon-btn,.nav button,.upload{transition:none!important}
+}
+
+
+
+/* AgriScan welcome experience — warm, botanical and quietly joyful. */
+:root{
+  --bg:#f7f8f2;--paper:#fff;--ink:#17291f;--ink-2:#405848;--muted:#718477;
+  --line:#e2e9df;--line-2:#d1dfd0;--green:#1f7049;--green-2:#32885a;
+  --green-dark:#174d35;--mint:#eaf4e9;--sun:#f3d992;--peach:#e8ad87;
+  --shadow:0 4px 14px rgba(32,70,43,.045),0 22px 55px rgba(32,70,43,.055);
+}
+body{background:radial-gradient(ellipse at 85% 3%,rgba(237,244,222,.52),transparent 34%),var(--bg)}
+.sidebar{background:rgba(255,255,252,.94);border-right-color:#e5eadf;box-shadow:5px 0 24px rgba(40,76,47,.025)}
+.brand-mark{border-radius:15px;background:linear-gradient(145deg,#3a9864,#15563a);box-shadow:0 9px 20px rgba(31,112,73,.2)}
+.brand-name{letter-spacing:-.7px}.brand-sub{color:#7a8d7e}
+.nav button{border-radius:13px;padding:12px 13px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.nav button:hover{background:#edf6eb;color:#185638;transform:translateX(2px)}
+.nav button.active{background:linear-gradient(100deg,#e5f3e5,#f0f7ec);color:#185638;box-shadow:inset 3px 0 #2b8654,0 4px 10px rgba(33,105,61,.04)}
+.side-note{background:linear-gradient(145deg,#f0f7e9,#fffaf0);border-color:#e3eadc}
+.side-note strong{color:#28563b}.side-note p{color:#718477}
+.topbar{background:rgba(255,255,252,.86);border-bottom-color:#e5eadf}
+.service-pill{background:#fffefa;border-color:#e2e9df;color:#627969}
+.content{padding-top:27px}
+.joyful-hero{
+  min-height:350px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);
+  grid-template-rows:1fr auto;align-items:center;gap:5px 20px;padding:30px 36px 17px;
+  border:1px solid #dce8d8;border-radius:27px;margin-bottom:23px;position:relative;isolation:isolate;
+  background:linear-gradient(112deg,#eff6e9 0%,#f8f8ef 49%,#edf5e7 100%);
+  box-shadow:0 10px 30px rgba(48,91,52,.055),inset 0 1px 0 rgba(255,255,255,.8);
+}
+.joyful-hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.43;
+  background-image:radial-gradient(rgba(75,126,75,.16) .7px,transparent .7px);background-size:17px 17px;
+  mask-image:linear-gradient(90deg,transparent 8%,#000 100%)}
+.joyful-hero:after{display:none}
+.hero-glow{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(1px)}
+.hero-glow-one{width:210px;height:210px;right:23%;top:-130px;background:rgba(255,255,255,.55)}
+.hero-glow-two{width:120px;height:120px;left:40%;bottom:-85px;background:rgba(235,203,139,.16)}
+.hero-copy{max-width:650px;padding:4px 0 12px}
+.hero-welcome{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:30px;background:rgba(255,255,255,.7);border:1px solid rgba(209,224,203,.9);color:#46724f;font-size:9px;font-weight:850;letter-spacing:1.2px}
+.welcome-spark{color:#d29b42;font-size:14px;line-height:1}
+.joyful-hero h1{font-size:clamp(34px,4vw,51px);line-height:1.055;letter-spacing:-2.2px;margin:15px 0 12px;color:#173c2a;font-weight:830}
+.joyful-hero h1 em{font-style:normal;color:#438257;position:relative;white-space:nowrap}
+.joyful-hero h1 em:after{content:"";position:absolute;left:1px;right:5px;bottom:-5px;height:7px;border-radius:50%;border-top:3px solid #d8b76d;transform:rotate(-1.5deg);opacity:.8}
+.joyful-hero .hero-copy>p{max-width:520px;color:#5e7563;font-size:13px;line-height:1.75}
+.hero-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:22px}
+.hero-primary{min-height:43px;padding:12px 17px;border-radius:12px;font-size:11px;box-shadow:0 8px 17px rgba(31,112,73,.18)}
+.hero-secondary{min-height:43px;padding:11px 15px;border-radius:12px;background:rgba(255,255,255,.6);border-color:#dce7d8;color:#41624b;font-size:11px}
+.hero-secondary-icon{font-size:15px;color:#d38e69;line-height:1}
+.hero-reassurance{display:flex;align-items:center;gap:8px;margin-top:17px;color:#718675;font-size:9px;font-weight:620}
+.reassurance-dot{width:7px;height:7px;border-radius:50%;background:#6ca873;box-shadow:0 0 0 4px rgba(108,168,115,.12)}
+.hero-art{position:relative;min-height:248px;height:100%;display:grid;place-items:center;overflow:visible}
+.art-sun{position:absolute;width:230px;height:230px;right:11%;top:4px;border-radius:50%;background:radial-gradient(circle at 42% 36%,#fff6d9 0%,#f8e6ae 55%,rgba(248,230,174,.1) 72%);opacity:.88}
+.art-orbit{position:absolute;border:1px solid rgba(83,139,83,.17);border-radius:50%;transform:rotate(-19deg)}
+.art-orbit-one{width:330px;height:205px;right:0;top:38px}.art-orbit-two{width:280px;height:170px;right:24px;top:57px;transform:rotate(28deg)}
+.botanical-art{position:relative;z-index:1;width:min(100%,510px);height:278px;filter:drop-shadow(0 17px 15px rgba(52,94,52,.11));animation:plantFloat 6s ease-in-out infinite}
+@keyframes plantFloat{0%,100%{transform:translateY(1px) rotate(-.3deg)}50%{transform:translateY(-5px) rotate(.3deg)}}
+.art-spark{position:absolute;z-index:2;color:#d4a64d;text-shadow:0 2px 10px rgba(204,161,77,.16)}
+.spark-one{top:21px;right:29%;font-size:23px}.spark-two{top:92px;left:8%;font-size:26px;color:#88a66f}.spark-three{bottom:34px;right:13%;font-size:18px;color:#d89b78}
+.art-float{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:10px 12px;background:rgba(255,255,255,.9);border:1px solid rgba(218,230,211,.95);border-radius:14px;box-shadow:0 10px 24px rgba(44,86,48,.1);backdrop-filter:blur(10px)}
+.art-float-top{top:18px;right:0}.art-float-bottom{bottom:11px;left:0}
+.art-float b,.art-float small{display:block}.art-float b{font-size:9px;color:#31583b}.art-float small{font-size:8px;color:#829183;margin-top:2px}
+.float-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#f9f0d9;color:#bd8b3e;font-size:17px}
+.float-number{font-size:21px;line-height:1;font-weight:850;letter-spacing:-1px;color:#28754c;padding:1px 4px}
+.hero-bottom{grid-column:1/-1;display:flex;align-items:center;gap:10px;border-top:1px solid rgba(186,209,181,.55);padding-top:13px;margin-top:2px}
+.hero-step{display:flex;align-items:center;gap:8px;min-width:0;flex:1;padding:2px 10px 2px 0}
+.step-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:rgba(255,255,255,.74);border:1px solid #dce9d7;color:#3d7c50;font-size:9px;font-weight:850}
+.hero-step b,.hero-step small{display:block}.hero-step b{font-size:9px;color:#3b5e43}.hero-step small{font-size:8px;color:#829184;margin-top:1px}
+.hero-note-pill{display:flex;align-items:center;gap:6px;white-space:nowrap;color:#8a744a;font-size:9px;font-weight:750;padding:8px 11px;border-radius:20px;background:rgba(255,255,255,.55)}
+.hero-note-pill span{font-size:15px;color:#d5a74b}
+.section-head{margin:22px 0 13px}.section-head h2{font-size:22px;letter-spacing:-.8px;color:#1c422d}.section-head p{color:#708073;line-height:1.6}
+.card{border-color:#e1e9df;border-radius:19px;box-shadow:0 4px 16px rgba(32,70,43,.035),0 18px 38px rgba(32,70,43,.035);transition:box-shadow .22s,border-color .22s,transform .22s}
+.card:hover{border-color:#d3e2d1;box-shadow:0 8px 24px rgba(32,70,43,.055),0 22px 42px rgba(32,70,43,.04)}
+.card h3{font-size:15px;color:#234832}.card-sub{color:#758579;line-height:1.6}
+.upload{min-height:190px;background:linear-gradient(145deg,#fbfef9,#f0f7eb);border-color:#bfd3bd;border-radius:17px}
+.upload:hover,.upload.drag{background:linear-gradient(145deg,#f0f8ed,#e7f4e7);border-color:#42915e;box-shadow:0 8px 20px rgba(43,126,71,.09)}
+.upload-icon{background:linear-gradient(145deg,#e8f5e7,#dcefdc);color:#28764b;box-shadow:0 5px 14px rgba(50,126,76,.08)}
+.upload strong{font-size:13px;color:#2b5338}.upload span{color:#6f8374}.upload .format{color:#788b7b}
+.btn{border-radius:11px;letter-spacing:.05px}.btn-primary{background:linear-gradient(135deg,#287d50,#1c6843);box-shadow:0 6px 15px rgba(31,112,73,.17)}
+.btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#1e7046,#145537);transform:translateY(-2px)}
+.btn-secondary{background:#f0f7ee;border-color:#dce9d9;color:#2c6943}.btn-secondary:hover:not(:disabled){background:#1f7049;border-color:#1f7049;color:#fff;transform:translateY(-1px)}
+.btn-ghost:hover:not(:disabled){background:#e7f3e5;border-color:#c6dcc5;color:#185638;transform:translateY(-1px)}
+.joyful-empty{min-height:345px!important;background:linear-gradient(180deg,#fffefa,#f8fbf5)!important;border:1px dashed #d9e6d4!important;border-radius:17px!important}
+.empty-art{position:relative;width:220px;height:150px;margin:0 auto 8px;display:grid;place-items:center}
+.empty-art svg{position:relative;z-index:1;width:205px;filter:drop-shadow(0 9px 8px rgba(49,96,55,.08))}
+.empty-art-sun{position:absolute;width:112px;height:112px;top:8px;left:58px;border-radius:50%;background:linear-gradient(145deg,#fff3cb,#f8e6b0);opacity:.75}
+.empty-spark{position:absolute;z-index:2;color:#d2a34c;font-size:19px}.empty-spark-one{top:13px;right:16px}.empty-spark-two{top:50px;left:9px;color:#8caf7a;font-size:22px}
+.joyful-empty>strong{font-size:14px;color:#2c5138}.joyful-empty>p{max-width:360px;margin:7px auto 0;color:#758679;line-height:1.7;font-size:10px}
+.empty-hints{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:15px}.empty-hints span{display:flex;align-items:center;gap:5px;padding:6px 9px;background:#f0f6eb;border:1px solid #e0ead9;border-radius:20px;color:#65806b;font-size:8px;font-weight:700}.empty-hints i{font-style:normal;color:#348252;font-weight:900}
+.result-empty{min-height:345px}
+.section-head .badge{background:#eef6e9;color:#44734d;border-color:#dce9d6}
+.service-pill{color:#597365}.service-dot{background:#49a568;box-shadow:0 0 0 3px #e9f5e8}
+
+@media(max-width:1100px){.joyful-hero{grid-template-columns:minmax(0,1.08fr) minmax(270px,.92fr);padding:26px 27px 15px}.joyful-hero h1{font-size:clamp(32px,4vw,44px)}.hero-art{min-height:225px}.botanical-art{height:245px}.hero-note-pill{display:none}}
+@media(max-width:820px){.joyful-hero{grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:25px 24px 15px}.hero-copy{max-width:100%;padding-bottom:0}.hero-art{min-height:225px;max-width:500px;width:100%;margin:0 auto}.botanical-art{height:235px}.hero-bottom{margin-top:0}.hero-step{padding-right:5px}}
+@media(max-width:640px){.content{padding:14px 12px 32px}.joyful-hero{padding:21px 18px 13px;border-radius:21px;gap:0}.hero-welcome{font-size:8px;letter-spacing:.85px;padding:6px 9px}.joyful-hero h1{font-size:34px;letter-spacing:-1.5px;margin:13px 0 10px}.joyful-hero .hero-copy>p{font-size:11px;line-height:1.65}.hero-actions{margin-top:16px}.hero-primary,.hero-secondary{min-height:40px}.hero-art{min-height:190px;margin-top:5px}.botanical-art{height:205px}.art-sun{width:170px;height:170px;right:22%;top:12px}.art-orbit-one{width:265px;height:160px;right:4%;top:30px}.art-orbit-two{width:235px;height:140px;right:12%;top:42px}.art-float-top{right:0;top:3px;transform:scale(.88);transform-origin:top right}.art-float-bottom{left:0;bottom:0;transform:scale(.88);transform-origin:bottom left}.hero-bottom{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:11px}.hero-step{gap:6px}.hero-step b{font-size:8px}.hero-step small{font-size:7px}.step-icon{width:24px;height:24px}.section-head{align-items:flex-start;flex-direction:column;gap:8px}.joyful-empty{min-height:315px!important;padding:20px!important}.empty-art{transform:scale(.9);margin-top:-5px;margin-bottom:0}}
+@media(prefers-reduced-motion:reduce){.botanical-art{animation:none!important}.card{transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5C12 3 5 6.8 5 13.3c0 3.3 2 5.2 4.9 5.2 6.2 0 9.5-7.4 10.6-15Z"/><path d="M3.5 21c3.2-5.7 7.4-9.5 13.8-13.1"/><path d="M10 16c-.4-2.1-1.4-3.6-3.4-4.7"/></svg></div><div><div class="brand-name">AgriScan AI</div><div class="brand-sub">Plant health intelligence</div></div></div>
+  <div class="nav-caption">Workspace</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-view="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 15c0-4 3-7 9-7-1 6-4 9-8 9M8 17l5-5"/></svg>Leaf scanner</button>
+    <button data-view="batch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg>Batch screening</button>
+  </nav>
+  <div class="nav-caption" style="margin-top:20px">Field records</div>
+  <nav class="nav">
+    <button data-view="garden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21V11M12 14c-5 0-8-3-8-8 5 0 8 3 8 8ZM12 10c0-4 2.5-7 8-7 0 5-3 8-8 8"/><path d="M5 21h14"/></svg>My garden</button>
+    <button data-view="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Scan history</button>
+    <button data-view="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 5-7"/><path d="M16 6h3v3"/></svg>Field insights</button>
+  </nav>
+  <div class="nav-caption" style="margin-top:20px">Knowledge</div>
+  <nav class="nav"><button data-view="care"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.7 7.5 9.5 4.5-1.8 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>Plant care guide</button></nav>
+  <div class="sidebar-bottom"><div class="side-note"><strong>Observe first. Act carefully.</strong><p>AI screening can help organise observations. Confirm important findings before treatment decisions.</p></div><div class="side-foot">AgriScan AI · Version 2 workspace<br>Screening support · Not a diagnosis</div></div>
+</aside>
+<main class="main">
+  <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="crumb">AgriScan AI <span style="color:#b3bdb5">/</span> <strong id="crumbName">Leaf scanner</strong></div></div><div class="top-right"><span class="service-pill"><i class="service-dot"></i><span id="serviceText">Workspace ready</span></span></div></header>
+  <div class="content">
+    <section class="hero joyful-hero" aria-labelledby="welcomeTitle">
+      <div class="hero-glow hero-glow-one" aria-hidden="true"></div><div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="hero-welcome"><span class="welcome-spark" aria-hidden="true">✦</span> A LITTLE MORE JOY IN YOUR GROWING DAY</div>
+        <h1 id="welcomeTitle">Every leaf has a story.<br><em>Let's look closer.</em></h1>
+        <p>A brighter, calmer place to notice changes, explore plant-health screening results, and keep your growing journey organised.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary hero-primary" id="heroStartBtn" type="button">Start a leaf scan <span class="btn-arrow" aria-hidden="true">→</span></button>
+          <button class="btn btn-ghost hero-secondary" id="heroGardenBtn" type="button"><span class="hero-secondary-icon" aria-hidden="true">♡</span> Visit my garden</button>
+        </div>
+        <div class="hero-reassurance"><span class="reassurance-dot"></span> Thoughtful observations. Clearer next steps. Care that keeps growing.</div>
+      </div>
+      <div class="hero-art" aria-label="Decorative botanical illustration">
+        <div class="art-sun"></div><div class="art-orbit art-orbit-one"></div><div class="art-orbit art-orbit-two"></div>
+        <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✧</div><div class="art-spark spark-three">✦</div>
+        <svg class="botanical-art" viewBox="0 0 560 390" role="img" aria-label="Illustration of a flourishing green plant">
+          <defs>
+            <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BCB8B"/><stop offset="1" stop-color="#2E8655"/></linearGradient>
+            <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C0DFA6"/><stop offset="1" stop-color="#5EAA71"/></linearGradient>
+            <linearGradient id="potG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8A47A"/><stop offset="1" stop-color="#C97955"/></linearGradient>
+            <linearGradient id="stemG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#236743"/><stop offset="1" stop-color="#68A96A"/></linearGradient>
+          </defs>
+          <ellipse cx="294" cy="350" rx="154" ry="18" fill="#8CB58C" opacity=".16"/>
+          <path d="M280 300C276 246 274 192 294 124" fill="none" stroke="url(#stemG)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M282 252C235 217 203 183 177 136M283 218C328 185 354 151 374 108M282 282C231 269 195 246 164 210M286 174C252 147 239 116 235 83" fill="none" stroke="#4E9561" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M177 136C116 129 79 83 92 39c55-1 105 28 108 82-6 10-14 14-23 15Z" fill="url(#leafA)"/>
+          <path d="M374 108c25-56 82-76 126-43-9 54-47 91-105 83-10-10-16-23-21-40Z" fill="url(#leafB)"/>
+          <path d="M164 210c-54-24-92-8-111 35 34 44 83 54 128 20 4-17-2-36-17-55Z" fill="url(#leafB)"/>
+          <path d="M235 83c-13-48 12-83 51-83 25 37 22 78-18 111-14 0-25-9-33-28Z" fill="url(#leafA)"/>
+          <path d="M294 124c43-35 91-33 112 2-19 45-57 64-104 38-8-12-11-26-8-40Z" fill="url(#leafA)"/>
+          <path d="M282 282c-37-30-77-30-101 0 20 41 57 57 99 34 6-10 7-22 2-34Z" fill="#79B879"/>
+          <g fill="none" stroke="#E5F3D9" stroke-width="2.3" stroke-linecap="round" opacity=".82">
+            <path d="M190 130c-31-27-61-48-88-79M190 130c-23-9-48-13-75-12M390 135c28-28 61-48 96-59M390 135c19-8 43-13 72-13M174 247c-30-8-62-9-94-2M174 247c-22-19-43-33-62-40M270 96c-12-26-17-51-16-76M299 164c26-19 53-28 81-30M270 302c-20-16-41-26-65-30"/></g>
+          <path d="M207 301h163l-17 73c-3 13-14 21-27 21h-76c-13 0-24-8-27-21l-16-73Z" fill="url(#potG)"/>
+          <path d="M198 291c0-7 6-12 13-12h155c7 0 13 5 13 12v12H198v-12Z" fill="#D68B63"/>
+          <path d="M229 319h112" stroke="#F7C6A4" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+          <path d="M236 344h98" stroke="#B96549" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+          <g transform="translate(402 253)"><circle r="25" fill="#FFF4CE"/><path d="M0-15c5 8 8 13 0 18-8-5-5-10 0-18Z" fill="#E8B85B"/><path d="M15 0c-8 5-13 8-18 0 5-8 10-5 18 0Z" fill="#E8B85B"/><path d="M0 15c-5-8-8-13 0-18 8 5 5 10 0 18Z" fill="#E8B85B"/><path d="M-15 0c8-5 13-8 18 0-5 8-10 5-18 0Z" fill="#E8B85B"/><circle r="5" fill="#D8913D"/></g>
+          <g transform="translate(139 285)"><circle r="15" fill="#F6D9C3"/><circle r="5" fill="#D8913D"/><path d="M0-22v-7M0 22v7M-22 0h-7M22 0h7" stroke="#E7AD79" stroke-width="3" stroke-linecap="round"/></g>
+        </svg>
+        <div class="art-float art-float-top"><span class="float-icon">✿</span><span><b>Grow with care</b><small>One observation at a time</small></span></div>
+        <div class="art-float art-float-bottom"><span class="float-number">38</span><span><b>Model classes</b><small>Explore supported outputs</small></span></div>
+      </div>
+      <div class="hero-bottom">
+        <div class="hero-step"><span class="step-icon">01</span><span><b>Take a closer look</b><small>Start with a clear photograph</small></span></div>
+        <div class="hero-step"><span class="step-icon">02</span><span><b>Understand the signals</b><small>Review possible model matches</small></span></div>
+        <div class="hero-step"><span class="step-icon">03</span><span><b>Keep growing</b><small>Save notes and follow up</small></span></div>
+        <div class="hero-note-pill"><span aria-hidden="true">☼</span> A little care goes a long way.</div>
+      </div>
+    </section>
+
+    <section class="view active" id="view-scan">
+      <div class="section-head"><div><h2>Leaf health scanner</h2><p>Start with a clear close-up image. Review the ranked model outputs and supporting photo observations.</p></div><span class="badge">Single-image analysis</span></div>
+      <div class="scan-grid">
+        <div class="card">
+          <h3>New plant screening</h3><p class="card-sub">Good photographs make the results easier to interpret. Use natural light and keep the leaf in focus.</p>
+          <div class="field"><label for="plantName">Plant or plot label <span class="muted">· optional</span></label><input id="plantName" maxlength="100" placeholder="e.g. Tomato · North plot"></div>
+          <input id="leafFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <div class="upload" id="dropzone" role="button" tabindex="0" aria-label="Choose a leaf photograph"><div class="upload-inner"><div class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></div><strong>Drop a leaf photograph here</strong><span>or select an image from your device</span><div class="format">JPG · PNG · WEBP · automatically resized before upload</div></div></div>
+          <div class="preview" id="previewWrap"><img id="preview" alt="Selected plant leaf"><div class="preview-tools"><span id="previewName">Selected photograph</span><button class="btn btn-ghost" id="clearImage" type="button">Remove image</button></div></div>
+          <label class="toggle-line"><input type="checkbox" id="withGradcam"><span><strong style="color:#526b59">Generate model attention overlay</strong><br><span class="muted">Optional visual aid · takes longer and may not be available for every model layer.</span></span></label>
+          <div class="action-row"><button class="btn btn-primary btn-block" id="analyzeBtn" disabled>Analyse leaf <span class="btn-arrow" aria-hidden="true">→</span></button><button class="btn btn-secondary" id="qualityBtn" disabled>Photo check</button></div>
+          <div class="progress" id="scanProgress"><div class="progress-head"><strong id="progressTitle">Preparing your image</strong><span id="progressPct">Step 1 of 3</span></div><div class="progress-track"><i></i></div><div class="progress-step" id="progressDetail">Resizing the photograph for efficient transfer.</div></div>
+          <div class="status" id="scanStatus" role="status" aria-live="polite"></div>
+          <div class="quality-panel" id="qualityPanel"></div>
+        </div>
+        <div class="card"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div><h3>Screening report</h3><p class="card-sub">A structured view of the model's output and photo observations.</p></div><span class="badge">Results workspace</span></div><div class="result-empty joyful-empty" id="resultEmpty"><div class="empty-art" aria-hidden="true"><div class="empty-art-sun"></div><svg viewBox="0 0 230 150" fill="none"><path d="M113 133C110 102 117 77 130 43" stroke="#43865A" stroke-width="5" stroke-linecap="round"/><path d="M116 104C91 84 75 66 68 43M122 82C147 67 166 49 174 25M113 120C88 116 68 104 51 87" stroke="#5E9E6D" stroke-width="4" stroke-linecap="round"/><path d="M68 43C38 43 20 22 28 3c31 0 53 13 54 41-4 5-8 2-14-1Z" fill="#8BC18C"/><path d="M174 25c17-27 43-29 56-10-8 28-27 42-54 33-4-6-5-14-2-23Z" fill="#5DA875"/><path d="M51 87C26 70 7 80 1 99c20 20 42 22 58 5 1-7-2-12-8-17Z" fill="#B3D69B"/><path d="M90 136h73l-8 13h-57l-8-13Z" fill="#DDA17A"/><path d="M87 130c0-4 4-7 8-7h73c4 0 8 3 8 7v7H87v-7Z" fill="#E8B28A"/></svg><span class="empty-spark empty-spark-one">✦</span><span class="empty-spark empty-spark-two">✧</span></div><strong>Your next little discovery starts here</strong><p>Choose a leaf photograph and we'll organise the model's suggestions, photo observations and thoughtful next steps in one place.</p><div class="empty-hints"><span><i>✓</i> Clear close-up</span><span><i>✓</i> Natural light</span><span><i>✓</i> One leaf at a time</span></div></div><div id="resultContent" class="result-content hidden"></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-batch">
+      <div class="section-head"><div><h2>Batch screening</h2><p>Compare several photographs from the same plant group or plot in one organised table.</p></div><span class="badge">Up to 5 photographs</span></div>
+      <div class="card"><div class="form-grid"><div class="field"><label for="batchPlant">Plant or plot label</label><input id="batchPlant" maxlength="100" placeholder="e.g. Tomato greenhouse · Row 2"></div><div class="field"><label for="batchFiles">Choose photographs</label><input id="batchFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple></div></div><p class="muted">Images are resized in your browser before transfer. The compressed batch must stay below 4 MB in total.</p><div class="action-row"><button class="btn btn-primary" id="batchBtn">Analyse selected images</button><button class="btn btn-secondary" id="batchCsvBtn" disabled>Export batch CSV</button></div><div class="status" id="batchStatus" role="status"></div><div id="batchResults" style="margin-top:14px"></div></div>
+    </section>
+
+    <section class="view" id="view-garden">
+      <div class="section-head"><div><h2>My garden</h2><p>Keep crop observations, location notes and recheck reminders together.</p></div><div class="section-tools"><button class="btn btn-secondary" id="gardenRefresh">Refresh records</button><button class="btn btn-ghost" id="gardenExport">Export CSV</button></div></div>
+      <div class="two-col"><div class="card"><h3>Add a plant record</h3><p class="card-sub">Create a simple record for a plant, bed or plot you want to monitor.</p><div class="field"><label for="gardenName">Plant or plot name</label><input id="gardenName" placeholder="e.g. Tomato A"></div><div class="field"><label for="gardenCrop">Crop type</label><input id="gardenCrop" placeholder="e.g. Tomato"></div><div class="field"><label for="gardenLocation">Location note</label><input id="gardenLocation" placeholder="e.g. North field · Bed 3"></div><div class="field"><label for="gardenNotes">Observation notes</label><textarea id="gardenNotes" placeholder="Planting date, visible symptoms or field context"></textarea></div><button class="btn btn-primary" id="addGarden">Add plant record</button><div class="status" id="gardenStatus" role="status"></div></div>
+      <div class="card"><h3>Follow-up reminder</h3><p class="card-sub">Schedule a recheck. Reminders are stored in this workspace; automatic push notifications are not enabled.</p><div class="field"><label for="reminderPlant">Garden record</label><select id="reminderPlant"><option value="">Load garden records first</option></select></div><div class="field"><label for="reminderDate">Reminder date</label><input id="reminderDate" type="date"></div><div class="field"><label for="reminderMessage">Reminder note</label><input id="reminderMessage" maxlength="300" value="Recheck the plant and take a new photograph"></div><button class="btn btn-primary" id="addReminder">Save reminder</button><div class="status" id="reminderStatus" role="status"></div></div></div>
+      <div class="card" style="margin-top:15px"><div class="section-head" style="margin:0"><div><h3>Plant records</h3><p>Latest available screening summary for each saved plant.</p></div></div><div class="table-wrap" id="gardenTable"><div class="empty">Your garden records will appear here.</div></div></div>
+      <div class="card" style="margin-top:15px"><h3>Upcoming reminders</h3><p class="card-sub">A practical list of scheduled follow-up observations.</p><div class="list" id="reminderList"><div class="empty">No reminders loaded.</div></div></div>
+    </section>
+
+    <section class="view" id="view-history">
+      <div class="section-head"><div><h2>Scan history</h2><p>Review previous screenings from this browser session or connected storage.</p></div><button class="btn btn-secondary" id="historyExport">Export history CSV</button></div>
+      <div class="card"><div class="toolbar"><div class="field"><label for="historyQuery">Search records</label><input id="historyQuery" placeholder="Search plant, prediction or file name"></div><button class="btn btn-primary" id="historySearch">Search</button><button class="btn btn-ghost" id="historyClear">Clear</button></div><div class="muted" id="historyMode" style="margin-top:8px"></div><div class="table-wrap" id="historyTable"><div class="empty">Your scan history will appear here.</div></div></div>
+    </section>
+
+    <section class="view" id="view-insights">
+      <div class="section-head"><div><h2>Field insights</h2><p>Explore the screening records collected in your workspace. These charts describe model outputs, not field accuracy.</p></div><button class="btn btn-secondary" id="analyticsRefresh">Refresh insights</button></div>
+      <div class="stats"><div class="stat"><div class="label">Screenings recorded</div><div class="value" id="statScans">—</div><div class="foot">Saved scan records</div></div><div class="stat"><div class="label">Mean model score</div><div class="value" id="statMean">—</div><div class="foot">Not measured accuracy</div></div><div class="stat"><div class="label">Distinct model classes</div><div class="value" id="statClasses">—</div><div class="foot">Different top-ranked outputs</div></div><div class="stat"><div class="label">Scores ≥ 80%</div><div class="value" id="statHigh">—</div><div class="foot">Descriptive score threshold</div></div></div>
+      <div class="two-col"><div class="card"><h3>Most frequent predicted classes</h3><p class="card-sub">Count of top-ranked model outputs in saved scans.</p><div class="chart-list" id="classChart"><div class="empty">Run screenings to populate this chart.</div></div></div><div class="card"><h3>Monthly screening activity</h3><p class="card-sub">Number of records created in each month.</p><div class="chart-list" id="monthChart"><div class="empty">Run screenings to populate this chart.</div></div></div></div>
+      <div class="note-box"><strong>Interpretation note.</strong> The average model score and frequency of predicted classes are descriptive summaries only. They do not measure diagnostic accuracy. A reliable accuracy study requires an independent, representative, expert-labelled field dataset and per-class precision, recall, F1-score and calibration analysis.</div>
+    </section>
+
+    <section class="view" id="view-care">
+      <div class="section-head"><div><h2>Plant care & responsible screening</h2><p>Use the workspace to organise observations, then verify important findings with local expertise.</p></div></div>
+      <div class="guide-grid"><div class="guide-card"><h3>01 · Capture a useful photograph</h3><ul><li>Use bright, even natural light and avoid glare.</li><li>Keep the leaf in focus and fill a good part of the frame.</li><li>Photograph several leaves, including apparently healthy ones.</li><li>Take separate photos of the upper and lower leaf surfaces.</li></ul></div><div class="guide-card"><h3>02 · Add field context</h3><ul><li>Record the crop variety and approximate plant age.</li><li>Note recent rain, irrigation and unusual heat.</li><li>Observe whether symptoms are isolated or spreading.</li><li>Compare several plants rather than relying on one leaf.</li></ul></div><div class="guide-card"><h3>03 · Interpret model outputs carefully</h3><p>The model ranks 38 trained classes. Its displayed scores are model outputs, not calibrated disease probabilities. Closely ranked alternatives or a low top-two margin indicate that the output distribution is less separated.</p></div><div class="guide-card"><h3>04 · Before any treatment</h3><p>Do not apply pesticides based only on an AI prediction. Confirm the suspected condition and consult current local agricultural guidance. Use only products registered for the crop and region, strictly according to the label.</p></div><div class="guide-card"><h3>05 · What the photo indicators mean</h3><p>Brightness, contrast, sharpness, green-pixel fraction and image entropy are simple image heuristics. They describe properties of the uploaded photograph and do not prove that an image contains a leaf or quantify disease severity.</p></div><div class="guide-card"><h3>06 · When to ask for help</h3><p>If symptoms are severe, rapidly spreading, or affect many plants, contact a qualified agricultural extension officer or plant-health specialist. A photo-based screening is not a substitute for laboratory or field diagnosis.</p></div></div>
+    </section>
+    <footer class="footer">AgriScan AI · Observe · Screen · Record · Follow up<br>Research prototype · Plant-health screening support, not a confirmed diagnosis</footer>
+  </div>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const VIEW_NAMES={scan:'Leaf scanner',batch:'Batch screening',garden:'My garden',history:'Scan history',insights:'Field insights',care:'Plant care guide'};
+const STORE_KEY='agriscan-workspace-v2';
+let selectedFile=null,previewUrl=null,currentScan=null,batchRows=[],gardenItems=[],toastTimer=null,historyIsLocal=false;
+function readStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'{"scans":[],"garden":[],"reminders":[]}')}catch{return{scans:[],garden:[],reminders:[]}}}
+function writeStore(data){try{localStorage.setItem(STORE_KEY,JSON.stringify(data));return true}catch(e){console.warn('Local workspace storage unavailable',e);return false}}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
+function status(id,message,type='success'){const el=$(id);if(!el)return;el.className='status show '+type;el.textContent=message}
+function clearStatus(id){const el=$(id);if(el){el.className='status';el.textContent=''}}
+function setBusy(btn,busy,label){btn.disabled=busy;if(busy){btn.dataset.label=label||btn.textContent;btn.innerHTML='<span class="spinner" style="display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.35);border-top-color:currentColor;border-radius:50%;animation:spin .7s linear infinite"></span> Working…'}else{btn.textContent=label||btn.dataset.label||'Continue'}}
+const spinStyle=document.createElement('style');spinStyle.textContent='@keyframes spin{to{transform:rotate(360deg)}}';document.head.appendChild(spinStyle);
+function switchView(view){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+view));document.querySelectorAll('.nav button[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));$('crumbName').textContent=VIEW_NAMES[view]||'Workspace';$('sidebar').classList.remove('open');$('mobileOverlay').classList.remove('show');if(view==='garden'){loadGarden();loadReminders()}if(view==='history')loadHistory();if(view==='insights')loadAnalytics();window.scrollTo({top:0,behavior:'smooth'})}
+$('heroStartBtn')?.addEventListener('click',()=>{$('dropzone')?.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('plantName')?.focus({preventScroll:true}),350)});
+$('heroGardenBtn')?.addEventListener('click',()=>switchView('garden'));
+document.querySelectorAll('.nav button[data-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+$('menuBtn').addEventListener('click',()=>{$('sidebar').classList.add('open');$('mobileOverlay').classList.add('show')});$('mobileOverlay').addEventListener('click',()=>{$('sidebar').classList.remove('open');$('mobileOverlay').classList.remove('show')});
+async function api(path,options={},timeout=150000){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeout);try{const res=await fetch(path,{credentials:'same-origin',...options,signal:controller.signal});const type=res.headers.get('content-type')||'';const data=type.includes('application/json')?await res.json():await res.text();if(!res.ok)throw new Error(data?.detail||data?.message||`Request failed (${res.status})`);return data} catch(e){if(e.name==='AbortError')throw new Error('The request took too long. Please try again with a smaller, clearer photograph.');throw e} finally{clearTimeout(timer)}}
+function chooseFile(file){if(!file)return;if(!/^image\/(jpeg|png|webp)$/.test(file.type)){toast('Please choose a JPG, PNG or WebP image.');return}selectedFile=file;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);$('preview').src=previewUrl;$('previewName').textContent=`${file.name} · ${(file.size/1024).toFixed(0)} KB`;$('previewWrap').style.display='block';$('dropzone').style.display='none';$('analyzeBtn').disabled=false;$('qualityBtn').disabled=false;clearStatus('scanStatus');$('qualityPanel').innerHTML='';$('resultContent').classList.add('hidden');$('resultEmpty').classList.remove('hidden');currentScan=null}
+function clearImage(){selectedFile=null;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=null;$('leafFile').value='';$('previewWrap').style.display='none';$('dropzone').style.display='grid';$('analyzeBtn').disabled=true;$('qualityBtn').disabled=true;$('qualityPanel').innerHTML='';clearStatus('scanStatus')}
+$('leafFile').addEventListener('change',e=>chooseFile(e.target.files[0]));$('dropzone').addEventListener('click',()=>$('leafFile').click());$('dropzone').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('leafFile').click()}});$('clearImage').addEventListener('click',clearImage);
+for(const ev of ['dragenter','dragover'])$('dropzone').addEventListener(ev,e=>{e.preventDefault();$('dropzone').classList.add('drag')});for(const ev of ['dragleave','drop'])$('dropzone').addEventListener(ev,e=>{e.preventDefault();$('dropzone').classList.remove('drag')});$('dropzone').addEventListener('drop',e=>chooseFile(e.dataTransfer.files[0]));
+function compressImage(file,maxSide=1280,quality=.82){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const scale=Math.min(1,maxSide/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d',{alpha:false});ctx.drawImage(img,0,0,c.width,c.height);c.toBlob(blob=>{URL.revokeObjectURL(url);if(!blob)return reject(new Error('The photograph could not be prepared.'));resolve(new File([blob],file.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}))},'image/jpeg',quality)};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('This image could not be opened.'))};img.src=url})}
+function updateProgress(step){const titles=['Preparing your image','Running plant-health model','Organising the screening report'];const details=['Resizing the photograph for efficient transfer.','The trained model is analysing the image.','Structuring ranked outputs and photo observations.'];$('scanProgress').classList.add('show');$('progressTitle').textContent=titles[step];$('progressPct').textContent=`Step ${step+1} of 3`;$('progressDetail').textContent=details[step]}
+function prettyPercent(v){return `${(Math.max(0,Number(v)||0)*100).toFixed(1)}%`}
+function cropFromLabel(label){return String(label||'').split('___')[0].replaceAll('_',' ').replaceAll(',',' ').trim()||'Not specified'}
+function classFromLabel(label){const p=String(label||'').split('___');return (p[1]||'').replaceAll('_',' ').replaceAll('  ',' ').trim()||'Not specified'}
+function modelSpread(r){const m=Number(r.uncertainty?.top_two_margin||0);if(m<.08)return ['Very close ranking','The top two model outputs are close together. Compare the alternatives and seek additional evidence.'];if(m<.2)return ['Moderate separation','The leading output is ahead, but alternative classes remain relevant to review.'];return ['More separated ranking','The leading output is more separated from the second-ranked output within this model run.']}
+function entropyRead(r){const e=Number(r.uncertainty?.normalized_entropy||0);if(e>.78)return 'The model output is spread across several classes.';if(e>.48)return 'The model output is shared across multiple classes.';return 'The model output is relatively concentrated in fewer classes.'}
+function metricHint(key,v){const n=Number(v);if(!Number.isFinite(n))return 'Not available';if(key==='brightness')return n<65?'Low light':n>205?'Bright image':'Image brightness';if(key==='contrast')return n<22?'Low contrast':'Tonal variation';if(key==='sharpness_indicator')return n<3?'Low edge detail':'Edge detail indicator';if(key==='green_fraction')return `${(n*100).toFixed(1)}% green-pixel heuristic`;if(key==='grayscale_entropy_bits')return 'Visual information measure';return 'Image measurement'}
+function qualityCards(q){const items=[['Resolution',`${q.width||'—'} × ${q.height||'—'}`,'Original image dimensions',null],['Brightness',q.brightness,'0–255 grayscale mean','brightness'],['Contrast',q.contrast,'Grayscale intensity spread','contrast'],['Sharpness',q.sharpness_indicator,'Edge-strength heuristic','sharpness_indicator'],['Green pixels',q.green_fraction==null?'—':`${(q.green_fraction*100).toFixed(1)}%`,'Colour heuristic · not leaf area','green_fraction'],['Image entropy',q.grayscale_entropy_bits,'Grayscale histogram measure','grayscale_entropy_bits'],['Saturation',q.mean_saturation,'Mean HSV saturation · 0–255','mean_saturation'],['Dark pixels',q.dark_pixel_fraction==null?'—':`${(q.dark_pixel_fraction*100).toFixed(1)}%`,'Pixels with grayscale below 40','dark_pixel_fraction'],['Highlights',q.highlight_pixel_fraction==null?'—':`${(q.highlight_pixel_fraction*100).toFixed(1)}%`,'Pixels with grayscale above 225','highlight_pixel_fraction']];return items.map(([name,value,sub,key])=>{let width=0;if(key&&q[key]!=null){let n=Number(q[key]);if(key==='brightness'||key==='mean_saturation')width=Math.max(0,Math.min(100,n/255*100));if(key==='contrast')width=Math.max(0,Math.min(100,n/90*100));if(key==='sharpness_indicator')width=Math.max(0,Math.min(100,n/30*100));if(key==='green_fraction'||key==='dark_pixel_fraction'||key==='highlight_pixel_fraction')width=Math.max(0,Math.min(100,n*100));if(key==='grayscale_entropy_bits')width=Math.max(0,Math.min(100,n/8*100))}return `<div class="quality-card"><div class="q-label">${name}</div><strong>${escapeHtml(value??'—')}</strong><div class="q-hint">${sub}</div>${key?`<div class="meter"><i style="width:${width}%"></i></div>`:''}</div>`}).join('')}
+function colorProfile(q){const items=[['Red',q.mean_red,'#c76a65'],['Green',q.mean_green,'#4d9a6a'],['Blue',q.mean_blue,'#6c8fb1']];return `<div class="result-panel"><div class="panel-title"><strong>Average colour channels</strong><span>RGB · 0 to 255</span></div><div class="color-channels">${items.map(([name,value,color])=>`<div class="color-channel"><span>${name}</span><div class="bar"><i style="width:${Math.max(0,Math.min(100,(Number(value)||0)/255*100))}%;background:${color}"></i></div><b>${value??'—'}</b></div>`).join('')}</div><p class="muted" style="margin:10px 0 0">Channel averages describe the whole photograph, including its background. They are not leaf pigment measurements.</p></div>`}
+function renderResult(r){
+  $('resultEmpty').classList.add('hidden');
+  $('resultContent').classList.remove('hidden');
+  if(!r.accepted){
+    $('resultContent').innerHTML=`<div class="warning"><strong>Let's improve the photograph</strong><br>${escapeHtml(r.message||'Please upload a clearer leaf photograph.')}<br><span style="opacity:.9">${escapeHtml(r.quality_note||'')}</span></div><div class="panel-title" style="margin-top:12px"><strong>Photo observations</strong></div><div class="quality-grid">${qualityCards(r.quality_metrics||{})}</div>`;
+    return;
+  }
+  const q=r.quality_metrics||{},g=r.guidance||{},u=r.uncertainty||{},preds=r.predictions||[];
+  const score=Math.max(0,Math.min(1,Number(r.confidence)||0));
+  const healthy=Math.max(0,Math.min(1,Number(r.healthy_probability)||0));
+  const margin=Math.max(0,Number(u.top_two_margin)||0);
+  const entropy=Math.max(0,Number(u.normalized_entropy)||0);
+  const crop=cropFromLabel(r.prediction),condition=classFromLabel(r.prediction);
+  const risk=String(r.risk||'Uncertain — confirm locally');
+  const isHealthy=/healthy/i.test(String(r.prediction||''));
+  const isHigh=/\b(urgent|critical|severe|high severity)\b/i.test(String(g.urgency||''));
+  const triage=isHealthy?{cls:'healthy',pill:'Healthy class predicted',message:'The model selected a healthy class. Continue routine monitoring; this result does not guarantee that the plant is disease-free.'}:
+    isHigh?{cls:'high',pill:'Urgent review · seek local advice',message:'The available guidance flags a potentially urgent issue. Arrange prompt assessment by a qualified local agricultural professional.'}:
+    {cls:'caution',pill:'Confirm locally',message:'The model selected a disease-associated class, but the output is not a confirmed diagnosis. Compare multiple leaves and seek independent confirmation before acting.'};
+  const topFive=preds.slice(0,5);
+  const palette=['#1F6F4A','#5D9569','#8BAE83','#C18A32','#7890A5'];
+  const predHtml=topFive.map((x,i)=>{
+    const v=Math.max(0,Math.min(1,Number(x.probability)||0));
+    return `<div class="prediction"><div class="prediction-head"><span><b style="color:#6B7D72">${String(i+1).padStart(2,'0')}</b> &nbsp;${escapeHtml(x.display||x.label)}</span><b>${prettyPercent(v)}</b></div><div class="bar"><i style="width:${v*100}%;--prediction-color:${palette[i]}"></i></div></div>`;
+  }).join('');
+  const topFiveTotal=Math.min(1,topFive.reduce((sum,x)=>sum+Math.max(0,Number(x.probability)||0),0));
+  const remaining=Math.max(0,1-topFiveTotal);
+  const distSegments=topFive.map((x,i)=>`<span style="width:${Math.max(0,Number(x.probability)||0)*100}%;background:${palette[i]}" title="${escapeHtml(x.display||x.label)}"></span>`).join('')+`<span style="width:${remaining*100}%;background:#dfe7dc" title="Remaining classes"></span>`;
+  const distLegend=topFive.map((x,i)=>`<div class="distribution-legend-row"><i style="background:${palette[i]}"></i><span>${escapeHtml(x.display||x.label)}</span><b>${prettyPercent(x.probability)}</b></div>`).join('')+`<div class="distribution-legend-row"><i style="background:#dfe7dc"></i><span>Remaining ${Math.max(0,38-topFive.length)} classes</span><b>${prettyPercent(remaining)}</b></div>`;
+  const overlayAvailable=Boolean(r.gradcam_png_base64);
+  const originalSrc=previewUrl||'';
+  const overlaySrc=overlayAvailable?`data:image/png;base64,${r.gradcam_png_base64}`:'';
+  const scanWhen=r.created_at?new Date(r.created_at).toLocaleString():'Just now';
+  const photoMarkup=originalSrc?`<img id="evidencePhoto" src="${originalSrc}" alt="Original uploaded leaf photograph">`:`<div class="evidence-placeholder">Original photograph preview is not available in this view.</div>`;
+  const diagnostics=`<details class="diagnostics-drawer"><summary><div>Photograph diagnostics & model details<span>Technical measurements · collapsed by default</span></div></summary><div class="diagnostics-body"><div class="diagnostic-summary"><div class="diagnostic-chip"><span>Top-two margin</span><b>${prettyPercent(margin)}</b></div><div class="diagnostic-chip"><span>Normalised entropy</span><b>${entropy.toFixed(3)}</b></div><div class="diagnostic-chip"><span>Healthy-class score</span><b>${prettyPercent(healthy)}</b></div></div><div class="result-panel"><div class="panel-title"><strong>Photograph diagnostics</strong><span>Image-derived measurements</span></div><div class="quality-grid">${qualityCards(q)}</div><p class="report-footnote" style="margin:10px 0 0">These measurements describe the complete uploaded photograph, including its background. They are not disease-severity scores, leaf-area measurements or proof that an image contains a leaf.</p></div>${colorProfile(q)}<p class="report-footnote">Model version and inference latency are not currently returned by the analysis API, so they are not shown here. Attention overlays, when available, indicate model-associated regions and are not disease boundaries.</p></div></details>`;
+  const html=`
+    <div class="report-context">
+      <div class="report-context-left"><strong>${escapeHtml(r.plant_name||crop||'Plant screening')}</strong><span>·</span><span>${escapeHtml(scanWhen)}</span>${r.scan_id?`<span>· Record #${r.scan_id}</span>`:''}</div>
+      <div class="report-context-right"><button type="button" class="btn btn-ghost" id="newScreeningTopBtn">New screening</button><span class="triage-pill triage-${triage.cls}">${triage.pill}</span></div>
+    </div>
+    <div class="result-hero-grid">
+      <section class="evidence-card" aria-label="Photograph evidence">
+        <div class="evidence-head"><strong>Leaf photograph</strong><span>${escapeHtml(q.width||'—')} × ${escapeHtml(q.height||'—')}</span></div>
+        <div class="evidence-image">${photoMarkup}</div>
+        <div class="evidence-controls"><button type="button" class="evidence-toggle active" id="showOriginalBtn">Original</button><button type="button" class="evidence-toggle" id="showOverlayBtn" ${overlayAvailable?'':'disabled'}>Attention overlay</button></div>
+        <div class="evidence-note"><strong style="color:#4B5D52">Photo check:</strong> ${escapeHtml(r.quality_note||'Basic photograph checks completed.')}<br><span id="evidenceCaption">${overlayAvailable?'Original upload. Switch to attention overlay to inspect model-associated regions.':'No attention overlay was available for this scan; enable it before the next analysis to request one.'}</span></div>
+      </section>
+      <section class="verdict-card" aria-label="Screening summary">
+        <div><div class="verdict-overline">AI screening result · not a diagnosis</div><h3>${escapeHtml(r.display_prediction||condition)}</h3><div class="verdict-crop">${escapeHtml(crop)} · ${isHealthy?'Healthy-class output':isHigh?'Urgent review recommended':'Possible condition · confirmation needed'}</div></div>
+        <div class="verdict-score-row"><div class="score-ring" style="--deg:${score*360}deg"><div><b>${prettyPercent(score)}</b><span>Model score</span></div></div><div class="verdict-score-copy"><b>${prettyPercent(score)}</b><span>Top-class model score</span><small>This is the model's output score, not a calibrated probability that the disease is present.</small></div></div>
+        <div class="score-track"><i style="width:${score*100}%"></i></div>
+        <div class="verdict-explainer">${triage.message}</div>
+      </section>
+    </div>
+    <div class="result-quick-actions"><button class="btn btn-secondary" id="downloadReportBtn">Download report</button><button class="btn btn-ghost" id="copySummaryBtn">Copy summary</button>${r.scan_id?`<button class="btn btn-ghost" id="serverPdfBtn">PDF report</button>`:''}</div>
+    <section class="result-panel action-first"><div class="panel-title"><strong>What to do next</strong><span>Practical guidance · observe before acting</span></div><div class="care-grid"><div class="care-card"><div class="care-num">01 · OBSERVE</div><h4>Low-impact first</h4><p>${escapeHtml(g.organic||'Compare symptoms across multiple leaves and consult local crop guidance.')}</p></div><div class="care-card"><div class="care-num">02 · VERIFY</div><h4>Confirm before treatment</h4><p>${escapeHtml(g.chemical||'Confirm the suspected condition before considering any treatment.')}</p></div><div class="care-card"><div class="care-num">03 · PREVENT</div><h4>Ongoing care</h4><p>${escapeHtml(g.prevention||'Maintain suitable airflow, monitor nearby plants and follow crop-specific advice.')}</p></div></div><div class="triage-message ${triage.cls}"><strong>${escapeHtml(g.urgency||triage.pill)}</strong> · ${escapeHtml(triage.message)} Do not apply pesticides based only on this result.</div></section>
+    <section class="result-panel"><div class="panel-title"><strong>Top matching model outputs</strong><span>Five highest-scoring classes</span></div><div class="prediction-layout"><div class="prediction-list">${predHtml||'<div class="empty">No ranked outputs were returned.</div>'}</div><aside class="distribution-card"><h4>Output distribution</h4><p>Share of the model's 38 class scores represented by the five leading outputs and the remaining classes.</p><div class="distribution-stack" role="img" aria-label="Stacked distribution of top five model scores and remaining classes">${distSegments}</div><div class="distribution-legend">${distLegend}</div></aside></div><div class="report-footnote" style="margin-top:12px">The alternatives are outputs from the same classifier, not independent confirmations or verified diagnoses.</div></section>
+    ${diagnostics}
+    <div class="result-actions"><button class="btn btn-secondary" id="downloadJsonBtn">Export result data (JSON)</button><button class="btn btn-ghost" id="historyJumpBtn">Open scan history</button></div>
+    <div class="disclaimer">${escapeHtml(r.disclaimer||'This is an AI screening result, not a confirmed diagnosis. Model scores are not proven field accuracy.')}${r.saved?' · Saved to connected records.':' · Not saved to connected database; a browser-only copy may be available on this device.'} Confirm important findings with a qualified local agricultural expert.</div>`;
+  $('resultContent').innerHTML=html;
+  $('showOriginalBtn').addEventListener('click',()=>{
+    const img=$('evidencePhoto');if(img&&originalSrc)img.src=originalSrc;
+    $('showOriginalBtn').classList.add('active');$('showOverlayBtn').classList.remove('active');
+    $('evidenceCaption').textContent='Original uploaded photograph.';
+  });
+  $('showOverlayBtn').addEventListener('click',()=>{
+    const img=$('evidencePhoto');if(img&&overlaySrc){img.src=overlaySrc;$('showOverlayBtn').classList.add('active');$('showOriginalBtn').classList.remove('active');$('evidenceCaption').textContent='Attention overlay: highlights regions associated with the selected model output. It is not a disease boundary.';}
+  });
+  const startNewScreening=()=>{clearImage();$('dropzone').scrollIntoView({behavior:'smooth',block:'center'});};
+  $('newScreeningTopBtn').addEventListener('click',startNewScreening);
+  $('downloadReportBtn').addEventListener('click',()=>downloadPrintableReport(r));
+  $('downloadJsonBtn').addEventListener('click',()=>downloadJson(r));
+  $('copySummaryBtn').addEventListener('click',()=>copySummary(r));
+  $('historyJumpBtn').addEventListener('click',()=>switchView('history'));
+  if(r.scan_id)$('serverPdfBtn').addEventListener('click',()=>downloadServerPdf(r.scan_id));
+}
+function makeSummary(r){return [`AgriScan AI — Plant-health screening`,`Date: ${r.created_at||new Date().toISOString()}`,`Plant / plot: ${r.plant_name||'Not supplied'}`,`Image: ${r.filename||'Uploaded photograph'}`,`Top model output: ${r.display_prediction||r.prediction||'Not available'}`,`Model score: ${prettyPercent(r.confidence)}`,`Healthy-class score: ${prettyPercent(r.healthy_probability)}`,`Top-two margin: ${prettyPercent(r.uncertainty?.top_two_margin)}`,`Normalised output entropy: ${Number(r.uncertainty?.normalized_entropy||0).toFixed(3)}`,`Screening note: ${r.risk||'Not available'}`,`Photo quality: ${r.quality_note||'Not available'}`,``,`Important: This is an AI screening output, not a confirmed diagnosis or a calibrated probability. Verify findings with a qualified local agricultural professional before treatment decisions.`].join('\n')}
+function downloadJson(r){const blob=new Blob([JSON.stringify(r,null,2)],{type:'application/json'});downloadBlob(`agriscan-result-${Date.now()}.json`,blob)}
+function downloadBlob(name,blob){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function downloadPrintableReport(r){const q=r.quality_metrics||{},g=r.guidance||{},p=r.predictions||[];const rows=p.map((x,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(x.display||x.label)}</td><td>${prettyPercent(x.probability)}</td></tr>`).join('');const metrics=[['Image resolution',`${q.width||'—'} × ${q.height||'—'}`],['Brightness',q.brightness??'—'],['Contrast',q.contrast??'—'],['Sharpness indicator',q.sharpness_indicator??'—'],['Green-pixel heuristic',q.green_fraction==null?'—':prettyPercent(q.green_fraction)],['Grayscale entropy',q.grayscale_entropy_bits??'—']].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');const doc=`<!doctype html><html><head><meta charset="utf-8"><title>AgriScan AI Screening Report</title><style>body{font:14px/1.6 Arial,sans-serif;color:#26392d;max-width:900px;margin:38px auto;padding:0 24px}h1{color:#1b5b39;font-size:25px}h2{margin:28px 0 8px;font-size:16px;color:#27543a}p,small{color:#68796d}.hero{padding:20px;border:1px solid #dce9dc;border-radius:14px;background:#f2f8f2}.score{font-size:28px;font-weight:800;color:#1e714b}table{border-collapse:collapse;width:100%;margin-top:10px}td,th{padding:9px;border-bottom:1px solid #e4ebe4;text-align:left;font-size:12px}th{background:#f4f8f4}.note{margin-top:24px;padding:14px;background:#fff8ec;border:1px solid #f0e4cc;border-radius:10px;font-size:12px}@media print{body{margin:0;padding:0}}</style></head><body><h1>AgriScan AI · Plant Health Screening Report</h1><p>Prepared ${escapeHtml(new Date().toLocaleString())} · Screening support only</p><div class="hero"><div><small>TOP MODEL OUTPUT</small><h2 style="margin:5px 0">${escapeHtml(r.display_prediction||r.prediction||'Not available')}</h2><div class="score">${prettyPercent(r.confidence)} <small>model score</small></div><p>${escapeHtml(r.risk||'')}</p></div></div><h2>Screening context</h2><table><tr><td>Plant / plot</td><td>${escapeHtml(r.plant_name||'Not supplied')}</td></tr><tr><td>Image file</td><td>${escapeHtml(r.filename||'Uploaded image')}</td></tr><tr><td>Analysis date</td><td>${escapeHtml(r.created_at||new Date().toISOString())}</td></tr><tr><td>Healthy-class score</td><td>${prettyPercent(r.healthy_probability)}</td></tr><tr><td>Top-two margin</td><td>${prettyPercent(r.uncertainty?.top_two_margin)}</td></tr><tr><td>Normalised output entropy</td><td>${Number(r.uncertainty?.normalized_entropy||0).toFixed(3)}</td></tr></table><h2>Ranked model outputs</h2><table><tr><th>Rank</th><th>Class</th><th>Model score</th></tr>${rows}</table><h2>Photograph diagnostics</h2><table>${metrics}</table><p>${escapeHtml(r.quality_note||'')}</p><h2>Suggested next steps</h2><table><tr><th>Observe</th><td>${escapeHtml(g.organic||'Compare symptoms across multiple leaves.')}</td></tr><tr><th>Verify</th><td>${escapeHtml(g.chemical||'Confirm the suspected condition before considering treatment.')}</td></tr><tr><th>Prevent</th><td>${escapeHtml(g.prevention||'Monitor nearby plants and maintain appropriate crop care.')}</td></tr></table><div class="note"><strong>Important limitation</strong><br>${escapeHtml(r.disclaimer||'This is an AI screening result, not a confirmed diagnosis.')} Model scores are not calibrated disease probabilities or measured field accuracy. Image heuristics do not quantify disease severity. Do not apply pesticides based only on this report. Seek qualified local agricultural advice.</div><p><small>AgriScan AI · Research prototype · For observation and screening support only.</small></p><script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>`;const blob=new Blob([doc],{type:'text/html'});downloadBlob(`agriscan-screening-report-${Date.now()}.html`,blob);toast('Report downloaded. Open it in your browser and choose Print → Save as PDF.')}
+async function copySummary(r){try{await navigator.clipboard.writeText(makeSummary(r));toast('Screening summary copied.')}catch{toast('Clipboard access is unavailable in this browser.')}}
+async function downloadServerPdf(id){try{const res=await fetch(`/api/scans/${id}/report.pdf`,{credentials:'same-origin'});if(!res.ok){let d={};try{d=await res.json()}catch{}throw new Error(d.detail||'Server report could not be generated.')}const blob=await res.blob();downloadBlob(`agriscan-scan-${id}.pdf`,blob)}catch(e){toast(e.message)}}
+function saveLocalScan(r){const store=readStore();const {gradcam_png_base64,...compact}=r;const item={...compact,id:`local-${Date.now()}`,created_at:r.created_at||new Date().toISOString()};store.scans.unshift(item);store.scans=store.scans.slice(0,150);writeStore(store)}
+$('analyzeBtn').addEventListener('click',async()=>{if(!selectedFile)return;const btn=$('analyzeBtn');setBusy(btn,true,'Analyse leaf →');$('qualityPanel').innerHTML='';updateProgress(0);clearStatus('scanStatus');try{const file=await compressImage(selectedFile);if(file.size>3_800_000)throw new Error('The image is still too large after compression. Please choose a smaller photograph.');updateProgress(1);const fd=new FormData();fd.append('file',file);fd.append('plant_name',$('plantName').value.trim());fd.append('include_gradcam',$('withGradcam').checked?'true':'false');const progressTimer=setInterval(()=>{const current=$('progressTitle').textContent;if(current==='Running plant-health model')updateProgress(2)},8000);let r;try{r=await api('/api/analyze',{method:'POST',body:fd},180000)}finally{clearInterval(progressTimer)}currentScan=r;renderResult(r);if(r.accepted&&!r.saved)saveLocalScan(r);if(r.accepted)status('scanStatus',r.saved?'Analysis complete. Your result was saved to connected records.':'Analysis complete. A browser-only copy was saved on this device.','success');else status('scanStatus',r.message||'The photograph needs improvement.','warn');$('resultContent').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){status('scanStatus',e.message,'error')}finally{$('scanProgress').classList.remove('show');setBusy(btn,false,'Analyse leaf →')}});
+$('qualityBtn').addEventListener('click',async()=>{if(!selectedFile)return;const btn=$('qualityBtn');setBusy(btn,true,'Photo check');try{const file=await compressImage(selectedFile);const fd=new FormData();fd.append('file',file);const r=await api('/api/quality',{method:'POST',body:fd});const m=r.metrics||{};$('qualityPanel').innerHTML=`<div class="status show ${r.accepted?'success':'warn'}"><strong>${escapeHtml(r.quality_note)}</strong><br>${escapeHtml(r.message||'')}</div><div class="quality-grid">${qualityCards(m)}</div>`}catch(e){status('scanStatus',e.message,'error')}finally{setBusy(btn,false,'Photo check')}});
+function csvCell(v){let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function exportCsv(name,rows,cols){const csv=[cols.join(','),...rows.map(row=>cols.map(k=>csvCell(row[k])).join(','))].join('\r\n');downloadBlob(name,new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}))}
+$('batchBtn').addEventListener('click',async()=>{const files=[...$('batchFiles').files];if(!files.length){status('batchStatus','Choose at least one photograph.','warn');return}if(files.length>5){status('batchStatus','Choose no more than five photographs.','warn');return}const btn=$('batchBtn');setBusy(btn,true,'Analyse selected images');clearStatus('batchStatus');try{const compressed=[];for(const f of files)compressed.push(await compressImage(f,1200,.76));const size=compressed.reduce((n,f)=>n+f.size,0);if(size>3_800_000)throw new Error('The compressed batch is too large. Use fewer or smaller photographs.');const fd=new FormData();compressed.forEach(f=>fd.append('files',f));fd.append('plant_name',$('batchPlant').value.trim());const r=await api('/api/batch',{method:'POST',body:fd},180000);batchRows=r.results||[];renderBatch(batchRows);status('batchStatus',`Processed ${r.processed} photograph(s); ${r.accepted} passed the basic pre-check.`,r.accepted?'success':'warn');$('batchCsvBtn').disabled=!batchRows.length;for(const row of batchRows){if(row.accepted&&!row.saved)saveLocalScan(row)}}catch(e){status('batchStatus',e.message,'error')}finally{setBusy(btn,false,'Analyse selected images')}});
+function renderBatch(rows){if(!rows.length){$('batchResults').innerHTML='<div class="empty">No results returned.</div>';return}$('batchResults').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Photograph</th><th>Top model output</th><th>Model score</th><th>Screening</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${escapeHtml(r.filename||'Photograph')}</td><td><strong>${escapeHtml(r.display_prediction||r.prediction||'—')}</strong></td><td>${r.accepted?prettyPercent(r.confidence):'—'}</td><td><span class="badge">${r.accepted?'Analysed':'Needs review'}</span></td></tr>`).join('')}</tbody></table></div>`}
+$('batchCsvBtn').addEventListener('click',()=>exportCsv('agriscan-batch-results.csv',batchRows.map(x=>({filename:x.filename,prediction:x.display_prediction||x.prediction,confidence:x.confidence==null?'':prettyPercent(x.confidence),risk:x.risk||'',quality_note:x.quality_note||''})),['filename','prediction','confidence','risk','quality_note']));
+async function loadGarden(){let items=[],mode='connected';try{const r=await api('/api/garden');items=r.items||[]}catch(e){items=readStore().garden||[];mode='local'}gardenItems=items;$('gardenTable').innerHTML=items.length?`<div class="table-wrap"><table><thead><tr><th>Plant / plot</th><th>Crop</th><th>Location</th><th>Latest model output</th><th>Added</th></tr></thead><tbody>${items.map(x=>`<tr><td><strong>${escapeHtml(x.plant_name)}</strong><br><span class="muted">${escapeHtml(x.notes||'')}</span></td><td>${escapeHtml(x.crop_type)}</td><td>${escapeHtml(x.location_note||'—')}</td><td>${escapeHtml(x.latest_prediction||'Not screened')}${x.latest_confidence!=null?`<br><span class="muted">Model score ${prettyPercent(x.latest_confidence)}</span>`:''}</td><td>${x.created_at?new Date(x.created_at).toLocaleDateString():'—'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No plant records yet. Add your first plant or plot.</div>';$('reminderPlant').innerHTML='<option value="">Choose a plant record</option>'+items.map(x=>`<option value="${x.id}">${escapeHtml(x.plant_name)} · ${escapeHtml(x.crop_type)}</option>`).join('');if(mode==='local')toast('Showing browser-only garden records on this device.')}
+$('addGarden').addEventListener('click',async()=>{const data={plant_name:$('gardenName').value.trim(),crop_type:$('gardenCrop').value.trim(),location_note:$('gardenLocation').value.trim(),notes:$('gardenNotes').value.trim()};if(!data.plant_name||!data.crop_type){status('gardenStatus','Enter both a plant name and crop type.','warn');return}const btn=$('addGarden');setBusy(btn,true,'Add plant record');try{const r=await api('/api/garden',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});status('gardenStatus',r.message||'Plant record saved.','success')}catch(e){const store=readStore();store.garden.unshift({...data,id:`local-${Date.now()}`,created_at:new Date().toISOString()});writeStore(store);status('gardenStatus','Saved to this browser only. Connect persistent storage to sync records across devices.','success')}finally{setBusy(btn,false,'Add plant record');$('gardenName').value='';$('gardenCrop').value='';$('gardenLocation').value='';$('gardenNotes').value='';await loadGarden()}});
+$('gardenRefresh').addEventListener('click',async()=>{await loadGarden();await loadReminders();toast('Garden records refreshed.')});$('gardenExport').addEventListener('click',async()=>{let items=gardenItems;exportCsv('agriscan-garden.csv',items,['plant_name','crop_type','location_note','notes','created_at','latest_prediction','latest_confidence'])});
+async function loadReminders(){let items=[];try{const r=await api('/api/reminders');items=r.items||[]}catch{items=readStore().reminders||[]}$('reminderList').innerHTML=items.length?items.map(x=>`<div class="list-item"><div><strong>${escapeHtml(x.plant_name||gardenItems.find(g=>String(g.id)===String(x.garden_id))?.plant_name||'Plant')} · ${escapeHtml(x.message)}</strong><span>${escapeHtml(x.reminder_date)}</span></div>${x.completed?'<span class="badge">Completed</span>':`<button class="btn btn-ghost" data-complete="${escapeHtml(x.id)}">Mark complete</button>`}</div>`).join(''):'<div class="empty">No follow-up reminders saved.</div>';document.querySelectorAll('[data-complete]').forEach(b=>b.addEventListener('click',()=>completeReminder(b.dataset.complete)))}
+$('addReminder').addEventListener('click',async()=>{const data={garden_id:$('reminderPlant').value,reminder_date:$('reminderDate').value,message:$('reminderMessage').value.trim()};if(!data.garden_id||!data.reminder_date){status('reminderStatus','Choose a plant and a reminder date.','warn');return}const btn=$('addReminder');setBusy(btn,true,'Save reminder');try{const r=await api('/api/reminders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});status('reminderStatus',r.message||'Reminder saved.','success')}catch{const store=readStore();const plant=gardenItems.find(x=>String(x.id)===String(data.garden_id));store.reminders.push({...data,id:`local-${Date.now()}`,plant_name:plant?.plant_name||'Plant',completed:false});writeStore(store);status('reminderStatus','Reminder saved to this browser only.','success')}finally{setBusy(btn,false,'Save reminder');await loadReminders()}});
+async function completeReminder(id){if(String(id).startsWith('local-')){const store=readStore();store.reminders=store.reminders.map(x=>String(x.id)===String(id)?{...x,completed:true}:x);writeStore(store)}else{try{await api(`/api/reminders/${id}/complete`,{method:'PATCH'})}catch(e){toast(e.message);return}}await loadReminders()}
+async function loadHistory(){const query=$('historyQuery').value.trim();let items=[];historyIsLocal=false;try{const r=await api(`/api/history?limit=150&q=${encodeURIComponent(query)}`);items=r.items||[];$('historyMode').textContent='Connected records · stored by the AgriScan service.'}catch{historyIsLocal=true;items=(readStore().scans||[]).filter(x=>!query||[x.plant_name,x.prediction,x.filename].join(' ').toLowerCase().includes(query.toLowerCase()));$('historyMode').textContent='Browser-only history · available on this device. It is not synced to another browser or device.'}renderHistory(items)}
+function renderHistory(items){$('historyTable').innerHTML=items.length?`<div class="table-wrap"><table><thead><tr><th>Date</th><th>Plant / plot</th><th>Top model output</th><th>Model score</th><th>Screening note</th><th>Report</th></tr></thead><tbody>${items.map((x,i)=>`<tr><td>${x.created_at?new Date(x.created_at).toLocaleString():'—'}</td><td>${escapeHtml(x.plant_name||'—')}</td><td><strong>${escapeHtml(x.prediction||x.display_prediction||'—')}</strong></td><td>${prettyPercent(x.confidence)}</td><td>${escapeHtml(x.risk||'—')}</td><td>${x.id&&!String(x.id).startsWith('local-')?`<button class="btn btn-ghost" data-pdf="${x.id}">PDF</button>`:'Local record'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No matching scan records. Analyse a leaf photograph to begin building your history.</div>';document.querySelectorAll('[data-pdf]').forEach(b=>b.addEventListener('click',()=>downloadServerPdf(b.dataset.pdf)))}
+$('historySearch').addEventListener('click',loadHistory);$('historyQuery').addEventListener('keydown',e=>{if(e.key==='Enter')loadHistory()});$('historyClear').addEventListener('click',()=>{$('historyQuery').value='';loadHistory()});$('historyExport').addEventListener('click',async()=>{let items=[];try{const r=await api('/api/history?limit=300');items=r.items||[]}catch{items=readStore().scans||[]}exportCsv('agriscan-scan-history.csv',items,['created_at','plant_name','filename','prediction','confidence','healthy_probability','risk','quality_note'])});
+function renderBars(id,rows,key,valueKey){const target=$(id);if(!rows.length){target.innerHTML='<div class="empty">No saved data yet.</div>';return}const max=Math.max(1,...rows.map(x=>Number(x[valueKey])||0));target.innerHTML=rows.map(x=>`<div class="chart-row"><span title="${escapeHtml(x[key])}">${escapeHtml(x[key])}</span><div class="bar"><i style="width:${Math.max(2,(Number(x[valueKey])||0)/max*100)}%"></i></div><b>${Number(x[valueKey])||0}</b></div>`).join('')}
+async function loadAnalytics(){let d;try{d=await api('/api/analytics')}catch{const scans=readStore().scans||[];const byClass={},byMonth={};let score=0,high=0;for(const x of scans){const key=x.prediction||x.display_prediction||'Unknown';byClass[key]=(byClass[key]||0)+1;const month=(x.created_at||'').slice(0,7)||'Unknown';byMonth[month]=(byMonth[month]||0)+1;score+=Number(x.confidence)||0;if(Number(x.confidence)>=.8)high++}d={total_scans:scans.length,mean_model_score:scans.length?score/scans.length:0,distinct_predicted_classes:Object.keys(byClass).length,scans_at_or_above_80_percent:high,class_counts:Object.entries(byClass).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([prediction,count])=>({prediction,count})),monthly_scans:Object.entries(byMonth).sort((a,b)=>a[0].localeCompare(b[0])).slice(-12).map(([month,count])=>({month,count}))};} $('statScans').textContent=d.total_scans??0;$('statMean').textContent=prettyPercent(d.mean_model_score||0);$('statClasses').textContent=d.distinct_predicted_classes??0;$('statHigh').textContent=d.scans_at_or_above_80_percent??0;renderBars('classChart',d.class_counts||[],'prediction','count');renderBars('monthChart',d.monthly_scans||[],'month','count')}
+$('analyticsRefresh').addEventListener('click',()=>loadAnalytics());
+// Keep the first visit responsive; records load only when their section is opened.
+api('/api/health',{},12000).then(r=>{$('serviceText').textContent=r.ok?'Service reachable':'Check service';}).catch(()=>{$('serviceText').textContent='Service check pending'});
+</script>
+</body>
+</html>
